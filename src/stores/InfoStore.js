@@ -5,11 +5,12 @@ const useInfoStore = defineStore('infoStore', {
     state: () => ({
         // Shown until Shikimori answers, or if it doesn't
         watching: config.NOW.watching,
+        watchingSource: undefined,
     }),
     getters: {
         blocks: (state) => [
             {id: 'now', name: {en: 'Now', ja: '今'}, fields: [
-                {key: {en: 'Watching', ja: '視聴中'}, value: state.watching},
+                {key: {en: 'Watching', ja: '視聴中'}, value: state.watching, source: state.watchingSource},
                 {key: {en: 'Listening', ja: '聴いてる'}, value: config.NOW.listening},
                 {key: {en: 'Learning', ja: '勉強中'}, value: config.NOW.learning},
             ].filter(field => field.value)},
@@ -52,7 +53,9 @@ const useInfoStore = defineStore('infoStore', {
                 const [last] = rates
                     .filter(rate => rate.episodes > 0)
                     .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
-                if (!last || last.anime.name.startsWith(config.NOW.watching.en)) return
+                if (!last) return
+                this.watchingSource = 'Shikimori'
+                if (last.anime.name.startsWith(config.NOW.watching.en)) return
                 const name = last.anime.name.split(': ')[0]
                 this.watching = name
                 const details = await fetch(`https://shikimori.io/api/animes/${last.anime.id}`)

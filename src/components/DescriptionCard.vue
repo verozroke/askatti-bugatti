@@ -7,7 +7,7 @@
                                 {{ language.t(block.name) }}
                             </div>
                             <div class="element__text">
-                                <div v-for="field in block.fields" :key="language.t(field.key)" class="element__row"><span class="element__key">{{ language.t(field.key) }}</span><span class="element__value">{{ language.t(field.value) }}</span></div>
+                                <div v-for="field in block.fields" :key="language.t(field.key)" class="element__row"><span class="element__key">{{ language.t(field.key) }}</span><span class="element__value" :title="field.source">{{ language.t(field.value) }}</span></div>
                             </div>
                             <div :id="`line-${block.id}`" class="element__line"></div>
                         </li>
@@ -48,7 +48,7 @@ const props = defineProps({
 	min-height: 49em;
 	&--mobile {
 		// Room for the round buttons in the corners
-		padding: 50px 26px 30px;
+		padding: 48px 26px 44px;
 	}
 }
 
