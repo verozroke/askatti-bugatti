@@ -3,14 +3,14 @@
 		<Particles/>
 		<ClipboardWindow :is-active="isClipActive"/>
         <Version/>
-		<div class="blocker" :class="{'active': isCardOpen}">
+		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
 			<ThemeButton class="theme"/>
 			<LanguageButton class="language-button"/>
 			<BookmarkButton v-if="!isMobile" @click="cardOpen" class="bookmark-button" :class="{'active': isCardOpen}"/>
 			<transition name="fade-profile">
 				<ProfileCard :is-mobile="isMobile" @clip="clip" class="profile-card" style="z-index: 3"  :class="{'active': isCardOpen}"/>
 			</transition>
-			<transition :name=" isMobile ? 'fade-description' : 'description'">
+			<transition name="description" :css="!isMobile">
 				<DescriptionCard :is-mobile="isMobile" v-if="isCardOpen" class="description-card"/>
 			</transition>
 			<BookmarkButton class="switch-button" :class="{'active': isCardOpen}" v-if="isMobile" :is-mobile="isMobile" @click="cardOpen"/>
@@ -24,7 +24,7 @@ import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
 import Particles from '../components/entities/Particles.vue';
 import Version from '../components/entities/Version.vue';
-import { onUnmounted, ref } from 'vue';
+import { nextTick, onUnmounted, ref } from 'vue';
 import { reducedMotion } from '../helpers/theme';
 import ProfileCard from '../components/ProfileCard.vue';
 import DescriptionCard from '../components/DescriptionCard.vue';
@@ -55,8 +55,34 @@ const clip = (text) => {
 
 
 const isCardOpen = ref(false)
-const cardOpen = () => {
-	isCardOpen.value = !isCardOpen.value
+const blocker = ref(null)
+let isTurning = false
+const cardOpen = async () => {
+	if (!isMobile.value || reducedMotion() || !blocker.value.animate) {
+		isCardOpen.value = !isCardOpen.value
+		return
+	}
+	// On a phone the card and its round buttons turn over as one piece:
+	// edge-on, swap the side, then the rest of the way
+	if (isTurning) return
+	isTurning = true
+	const turn = (from, to, easing) => blocker.value.animate(
+		[{transform: `perspective(1400px) rotateY(${from}deg)`}, {transform: `perspective(1400px) rotateY(${to}deg)`}],
+		{duration: 300, easing, fill: 'forwards'}
+	)
+	let out, back
+	try {
+		out = turn(0, 90, 'ease-in')
+		await out.finished
+		isCardOpen.value = !isCardOpen.value
+		await nextTick()
+		back = turn(-90, 0, 'ease-out')
+		await back.finished
+	} finally {
+		out?.cancel()
+		back?.cancel()
+		isTurning = false
+	}
 }
 
 const container = ref(null)
@@ -174,26 +200,6 @@ const parallax = (e) => {
 	}
 }
 
-.fade-description {
-	&-enter-from {
-		opacity: 0;
-	}
-	&-enter-to {
-		opacity: 1;
-	}
-	&-enter-active {
-		transition: .4s;
-	}
-	&-leave-from {
-		opacity: 1;
-	}
-	&-leave-to {
-		opacity: 0;
-	}
-	&-leave-active {
-		transition: .4s;
-	}
-}
 
 .fade-profile {
 	&-enter-from {
@@ -224,29 +230,17 @@ const parallax = (e) => {
 	.blocker, .blocker.active {
 		transform: none;
 	}
-	// The card turns over
 	.profile-card, .description-card {
-		-webkit-backface-visibility: hidden;
-		backface-visibility: hidden;
-		transform: perspective(1400px) rotateY(0deg);
-		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+		transition: none;
 	}
 	.profile-card.active {
-		transform: perspective(1400px) rotateY(180deg);
-		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
-		pointer-events: none;
+		transition: none;
+		visibility: hidden;
 	}
 	.description-card {
 		position: absolute;
 		z-index: 4;
 		left: 0;
-	}
-	.fade-description-enter-from, .fade-description-leave-to {
-		opacity: 1;
-		transform: perspective(1400px) rotateY(-180deg);
-	}
-	.fade-description-enter-active, .fade-description-leave-active {
-		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
 	}
 }
 
