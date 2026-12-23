@@ -67,42 +67,6 @@
 }
 
 
-.clipboard-icons {
-	color:rgba(255, 255, 255, 0.33);
-	
-}
-
-.clipboard-icons__discord:hover {
-	color: #fff;
-	filter: brightness(100%);
-}
-
-
-
-.clipboard-icons__discord:hover img {
-	filter: brightness(200%);
-
-}
-.clipboard-icons__telegram:hover {
-		color: #fff;
-		filter: brightness(100%);
-}
-
-
-.clipboard-icons a {
-	color: rgb(169, 169, 169);
-	filter: brightness(100%);
-}
-
-.clipboard-icons a:visited {
-	color: rgb(169, 169, 169);
-	filter: brightness(100%);
-}
-
-.clipboard-icons__telegram:hover img {
-	filter: brightness(200%);
-}
-
 .message {
 	color: rgb(169, 169, 169);
 	background-color: rgba(0, 0, 0, 0.5);
@@ -137,7 +101,7 @@
 .change__theme[data-theme="light"] {
     display: block;
 }
-.caption__title {
+.caption {
 	color: rgb(169, 169, 169)
 }
 

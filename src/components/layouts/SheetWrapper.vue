@@ -57,6 +57,8 @@ const open = () => {
 	margin: auto;
 	border-radius: 28px;
 	overflow: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(128, 128, 128, .5) transparent;
 	overscroll-behavior: contain;
 	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
 	font-size: 15px;
@@ -95,6 +97,7 @@ const open = () => {
 
 @media only screen and (max-width: 767px) {
 	.sheet {
+		width: 100%;
 		margin: auto auto 0;
 		border-radius: 28px 28px 0 0;
 	}

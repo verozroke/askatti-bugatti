@@ -16,10 +16,6 @@ const useSocialMediaStore = defineStore('socialMediaStore', {
             {id: 'shikimori', name: {en: 'Shikimori', ja: 'シキモリ'}, link: 'https://shikimori.io/verozroke', logoURL: './img/icons/shikimori.png'},
             {id: 'youtube', name: {en: 'Youtube', ja: 'ユーチューブ'}, link: 'https://www.youtube.com/channel/UCGSmTrEyUjUkdqYupahNCVA', logoURL: './img/icons/youtube.png'},
         ],
-        // TODO: Realize clipping methods
-        clippies: [
-            {id: 1, name: {en: 'Discord', ja: 'ディスコード'}, link: 'ASKATTRIONIS#8807', logoURL: './img/icons/discord.png'},
-        ],
     })
 })
 

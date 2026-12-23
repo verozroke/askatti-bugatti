@@ -146,6 +146,8 @@ h3 {
 	margin: 0 -24px;
 	padding: 6px 24px 12px;
 	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(128, 128, 128, .5) transparent;
 	scroll-snap-type: x mandatory;
 	scroll-padding: 24px;
 	& figure {

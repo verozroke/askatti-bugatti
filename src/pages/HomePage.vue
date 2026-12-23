@@ -1,6 +1,5 @@
 <template>
     <div @mousemove="parallax($event)" ref="container" class="container" :style="background && {backgroundImage: `url(${base}img/bg/${background}.webp)`}">
-		<ClipboardWindow :is-active="isClipActive"/>
         <Version/>
 		<BackgroundPicker/>
 		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
@@ -9,7 +8,7 @@
 			<ShareButton class="share-button"/>
 			<BookmarkButton v-if="!isMobile" @click="cardOpen" class="bookmark-button" :class="{'active': isCardOpen}"/>
 			<transition name="fade-profile">
-				<ProfileCard :is-mobile="isMobile" @clip="clip" class="profile-card" style="z-index: 3"  :class="{'active': isCardOpen}"/>
+				<ProfileCard class="profile-card" style="z-index: 3"  :class="{'active': isCardOpen}"/>
 			</transition>
 			<transition name="description" :css="!isMobile">
 				<DescriptionCard :is-mobile="isMobile" v-if="isCardOpen" class="description-card"/>
@@ -20,7 +19,6 @@
 </template>
 
 <script setup>
-import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
 import ShareButton from '../components/entities/ShareButton.vue';
@@ -42,18 +40,6 @@ const updateIsMobile = (e) => {
 mobileQuery.addEventListener('change', updateIsMobile)
 onUnmounted(() => mobileQuery.removeEventListener('change', updateIsMobile))
 
-
-
-const isClipActive = ref(false)
-const clip = (text) => {
-    navigator.clipboard.writeText(text);
-    window.getSelection().removeAllRanges()
-    isClipActive.value = true
-    setTimeout(() => {
-        isClipActive.value = false
-    }, 3000)
-    
-}
 
 
 const isCardOpen = ref(false)
