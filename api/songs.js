@@ -8,7 +8,7 @@ const fromApple = (track) => ({
     name: track.trackName,
     artist: track.artistName,
     link: track.trackViewUrl,
-    cover: track.artworkUrl100?.replace('100x100', '600x600'),
+    cover: track.artworkUrl100?.replace('100x100', '200x200'),
 })
 
 const ask = async (path) => {

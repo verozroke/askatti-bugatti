@@ -1,19 +1,20 @@
 <template>
     <SheetWrapper :label="language.t({en: 'My shelf', ja: '好きなもの'})">
-        <div class="shelf">
+        <div class="shelf" :aria-busy="!ready">
+            <i v-for="n in ready ? 0 : 4" :key="`empty-${n}`" class="shelf__item"/>
             <button
-                v-for="item in config.SHELF"
+                v-for="item in shelf"
                 :key="item.id"
                 class="shelf__item"
-                :class="{'active': item.id === selected.id}"
+                :class="{'active': item.id === selected?.id}"
                 :aria-label="language.t(item.name)"
-                @click="selected = item"
+                @click="chosen = item.id"
             >
                 <span>{{ language.t(item.name) }}</span>
-                <img :src="item.cover" alt="" loading="lazy" referrerpolicy="no-referrer" @error="$event.target.remove()">
+                <img :src="image(item.cover)" alt="" loading="lazy" decoding="async" @error="$event.target.remove()">
             </button>
         </div>
-        <div class="about">
+        <div v-if="selected" class="about">
             <a :href="selected.link" target="_blank" rel="noopener">{{ language.t(selected.name) }}</a>
             <span>{{ language.t(selected.about) }}</span>
             <p v-if="selected.note">{{ language.t(selected.note) }}</p>
@@ -21,14 +22,13 @@
 
         <SongBlock/>
 
-        <template v-if="config.PHOTOS.length">
+        <template v-if="photos.length">
             <h3>{{ language.t({en: 'Snapshots', ja: '写真'}) }}</h3>
             <div class="photos">
-                <figure v-for="(photo, index) in config.PHOTOS" :key="photo.src">
-                    <a :href="photo.src" target="_blank">
-                        <img :src="photo.src" :width="photo.width" :height="photo.height" :alt="photo.caption ? language.t(photo.caption) : `${language.t({en: 'Snapshot', ja: '写真'})} ${index + 1}`" loading="lazy">
+                <figure v-for="(photo, index) in photos" :key="photo.id">
+                    <a :href="photo.link ?? image(photo.full)" target="_blank" rel="noopener">
+                        <img :src="image(photo.small)" :width="photo.width" :height="photo.height" :alt="`${language.t({en: 'Snapshot', ja: '写真'})} ${index + 1}`" loading="lazy" decoding="async">
                     </a>
-                    <figcaption v-if="photo.caption">{{ language.t(photo.caption) }}</figcaption>
                 </figure>
             </div>
         </template>
@@ -36,14 +36,17 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import SheetWrapper from './layouts/SheetWrapper.vue';
 import SongBlock from './SongBlock.vue';
-import config from '../params';
+import { image, loadShelf, photos, ready, shelf } from '../helpers/shelf';
 import useLanguageStore from '../stores/LanguageStore';
 
 const language = useLanguageStore()
-const selected = ref(config.SHELF[0])
+const chosen = ref(null)
+const selected = computed(() => shelf.value.find(item => item.id === chosen.value) ?? shelf.value[0])
+
+loadShelf()
 </script>
 
 <style lang="scss" scoped>
@@ -136,11 +139,6 @@ h3 {
 		width: auto;
 		height: 200px;
 		background: #ececec;
-	}
-	& figcaption {
-		margin: 8px 0 -20px;
-		text-align: center;
-		font-size: 14px;
 	}
 }
 </style>

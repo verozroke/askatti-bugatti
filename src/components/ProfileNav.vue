@@ -30,12 +30,16 @@
 <script setup>
 import UIButtonLink from './UI/UIButtonLink.vue';
 import ShelfSheet from './ShelfSheet.vue';
+import { loadShelf } from '../helpers/shelf';
 import GuestbookSheet from './GuestbookSheet.vue';
 import useSocialMediaStore from '../stores/SocialMediaStore';
 import useLanguageStore from '../stores/LanguageStore';
 const socialMediaStore = useSocialMediaStore()
 const language = useLanguageStore()
 
+
+// Ahead of time, so the shelf opens at once
+loadShelf()
 </script>
 
 <style lang="scss" scoped>

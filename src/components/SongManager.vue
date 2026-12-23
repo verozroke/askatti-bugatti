@@ -20,28 +20,13 @@
 
 <script setup>
 import { ref } from 'vue';
+import useAdmin from '../helpers/admin';
 
 const query = ref('')
 const found = ref([])
 const songs = ref([])
-const busy = ref(false)
-const message = ref('')
+const { busy, message, call, post } = useAdmin()
 const date = (since) => new Date(since).toLocaleDateString('ru-RU', {day: 'numeric', month: 'long', timeZone: 'UTC'})
-
-const call = async (url, options) => {
-    busy.value = true
-    message.value = ''
-    try {
-        const response = await fetch(url, options)
-        if (!response.ok) throw new Error(response.status)
-        return await response.json()
-    } catch {
-        message.value = 'Не получилось, попробуй ещё раз.'
-        return null
-    } finally {
-        busy.value = false
-    }
-}
 
 const search = async () => {
     const data = await call(`/api/songs?q=${encodeURIComponent(query.value)}`)
@@ -51,7 +36,7 @@ const search = async () => {
 }
 
 const act = async (id, action) => {
-    const data = await call('/api/songs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id, action})})
+    const data = await post('/api/songs', {id, action})
     if (!data) return
     songs.value = data.songs
     if (action === 'set') {
@@ -64,74 +49,4 @@ const act = async (id, action) => {
 call('/api/songs').then(data => { songs.value = data?.songs ?? [] })
 </script>
 
-<style lang="scss" scoped>
-form {
-	display: flex;
-	gap: 8px;
-}
-
-input {
-	flex: 1;
-	min-width: 0;
-	height: 46px;
-	padding: 0 14px;
-	border: 1px solid #ccc;
-	border-radius: 12px;
-	font-size: 16px;
-}
-
-h2, h3 {
-	margin: 28px 0 10px;
-	font-size: 18px;
-	font-weight: 700;
-}
-
-h3 {
-	font-size: 16px;
-}
-
-p {
-	margin-top: 10px;
-}
-
-article {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	padding: 10px 0;
-	border-bottom: 1px solid #e4e4e4;
-	& img {
-		width: 48px;
-		height: 48px;
-		border-radius: 8px;
-	}
-	& span {
-		flex: 1;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-	& b, & small {
-		display: block;
-	}
-	& small {
-		opacity: .6;
-	}
-}
-
-button {
-	height: 44px;
-	padding: 0 16px;
-	border-radius: 12px;
-	background: #0b7f80;
-	color: #fff;
-	font-size: 15px;
-	font-weight: 700;
-	&.quiet {
-		background: #eee;
-		color: #222;
-	}
-	&:disabled {
-		opacity: .6;
-	}
-}
-</style>
+<style lang="scss" scoped src="../styles/admin.scss"></style>
