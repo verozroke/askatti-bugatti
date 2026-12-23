@@ -1,13 +1,13 @@
 <template>
     <CardWrapper>
                 <div class="block__container">
-                    <ul class="block__list" :style="{'padding': isMobile ? '0 20px 0 20px' : '0 0 0 60px'}">
-                        <li v-for="block in infoStore.blocks" :key="block.id" class="element">
+                    <ul class="block__list" :class="{'block__list--mobile': isMobile}">
+                        <li v-for="(block, index) in infoStore.blocks" :key="block.id" :style="{animationDelay: `${0.1 + index * 0.07}s`}" class="element">
                             <div class="element__title">
-                                {{ language.t(block.name) }}:
+                                {{ language.t(block.name) }}
                             </div>
                             <div class="element__text">
-                                <div v-for="field in block.fields" :key="language.t(field.key)" class="element__row"><span class="element__key">{{ language.t(field.key) }}:</span> {{ language.t(field.value) }}</div>
+                                <div v-for="field in block.fields" :key="language.t(field.key)" class="element__row"><span class="element__key">{{ language.t(field.key) }}</span><span class="element__value">{{ language.t(field.value) }}</span></div>
                             </div>
                             <div :id="`line-${block.id}`" class="element__line"></div>
                         </li>
@@ -34,56 +34,52 @@ const props = defineProps({
 
 <style lang="scss" scoped>
 
-
+.block__container {
+	width: 100%;
+}
 
 .block__list {
-	padding: 0 0 0 60px;
+	// The left edge is covered by the profile card
+	padding: 26px 20px 22px 66px;
 	list-style: none;
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;
 	min-height: 49em;
-	padding-bottom: 10px !important;
+	&--mobile {
+		// Room for the round buttons in the corners
+		padding: 50px 26px 30px;
+	}
 }
 
-
 .element {
+	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
+	animation: rise .45s ease-out backwards;
 
 	&__title {
 		font-weight: 700;
-		font-size: 16px;
-		font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
-		letter-spacing: 0.25em;
+		font-size: 15px;
+		letter-spacing: 0.2em;
 		margin: 0 0 0.4em 0;
-		&:first-child {
-			margin-top: 12px;
-		}
+	}
+	&__row {
+		display: flex;
+		justify-content: space-between;
+		gap: 14px;
+		line-height: 1.35em;
+	}
+	&__key {
+		opacity: .6;
+		flex: none;
+	}
+	&__value {
+		text-align: right;
 	}
 	&__line {
-		margin: 1em 0 0 0;
+		margin: .7em 0 0 0;
 		width: 100%;
-		height: 0.5px;
-	}
-	&__text {
-		height: auto;
-		font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
-	}
-}
-
-
-.element__row {
-	line-height: 1.45em;
-}
-
-.element__key {
-	opacity: .6;
-}
-
-@media only screen and (max-width: 767px) {
-	.element__title:first-child {
-		margin-top: 11px;
-	}
-	.element__line {
-		margin-top: .8em;
+		height: 1px;
+		opacity: .25;
 	}
 }
 
@@ -91,5 +87,17 @@ const props = defineProps({
 	display: none;
 }
 
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.element {
+		animation: none;
+	}
+}
 
 </style>

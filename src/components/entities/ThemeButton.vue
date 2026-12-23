@@ -6,7 +6,8 @@
 </template>
 
 <script setup>
-import { onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
+import { theme, reducedMotion } from '../../helpers/theme';
 import config from '../../params';
 
 // Light during the day in Astana, dark at night. A click on the button wins until the tab is closed.
@@ -24,11 +25,11 @@ const readChoice = () => {
 }
 
 let choice = readChoice()
-const theme = ref(choice ?? astanaTheme())
+theme.value = choice ?? astanaTheme()
 
-function changeTheme() {
+function changeTheme(event) {
     choice = theme.value === 'light' ? 'dark' : 'light'
-    applyTheme(choice)
+    revealTheme(choice, event)
     try {
         sessionStorage.setItem('theme', choice)
     } catch { /* the choice just won't be remembered */ }
@@ -39,7 +40,36 @@ function applyTheme(themeName) {
     document.querySelector('[title="theme"]').setAttribute('href', `/askatti-bugatti/theme-${themeName}.css`);
 }
 
+// The new theme opens as a circle from the button, where the browser can do it
+async function revealTheme(themeName, event) {
+    if (!document.startViewTransition || reducedMotion()) {
+        applyTheme(themeName)
+        return
+    }
+    const link = document.querySelector('[title="theme"]')
+    const transition = document.startViewTransition(() => new Promise(resolve => {
+        link.addEventListener('load', resolve, {once: true})
+        setTimeout(resolve, 800)
+        applyTheme(themeName)
+    }))
+    try {
+        await transition.ready
+        const {clientX: x, clientY: y} = event
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+        document.documentElement.animate(
+            {clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+            {duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)'}
+        )
+    } catch { /* the theme is already applied */ }
+}
+
 applyTheme(theme.value)
+
+// The other background is needed for the first switch
+onMounted(() => {
+    const other = theme.value === 'light' ? 'dark' : 'light'
+    setTimeout(() => { new Image().src = `/askatti-bugatti/img/bg/${other}.webp` }, 2000)
+})
 
 const timer = setInterval(() => {
     if (!choice && theme.value !== astanaTheme()) {

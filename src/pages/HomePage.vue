@@ -1,5 +1,6 @@
 <template>
     <div @mousemove="parallax($event)" ref="container" class="container">
+		<Particles/>
 		<ClipboardWindow :is-active="isClipActive"/>
         <Version/>
 		<div class="blocker" :class="{'active': isCardOpen}">
@@ -21,8 +22,10 @@
 import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
+import Particles from '../components/entities/Particles.vue';
 import Version from '../components/entities/Version.vue';
 import { onUnmounted, ref } from 'vue';
+import { reducedMotion } from '../helpers/theme';
 import ProfileCard from '../components/ProfileCard.vue';
 import DescriptionCard from '../components/DescriptionCard.vue';
 import BookmarkButton from '../components/entities/BookmarkButton.vue';
@@ -68,6 +71,10 @@ const parallax = (e) => {
 			let _depth3 = `${50 - (_mouseX - _w) * 0.06}% ${50 - (_mouseY - _h) * 0.06}%`;
 			let x = `${_depth3}, ${_depth2}, ${_depth1}`;
 		container.value.style.backgroundPosition = x;
+		if (!reducedMotion()) {
+			container.value.style.setProperty('--rx', `${(_h - _mouseY) / _h * 3}deg`)
+			container.value.style.setProperty('--ry', `${(_mouseX - _w) / _w * 4}deg`)
+		}
 	}
 }
 
@@ -80,8 +87,8 @@ const parallax = (e) => {
 .blocker {
 	display: flex;
 	position: relative;
-	transition: .4s;
-
+	transition: transform .4s ease-out;
+	transform: translateX(var(--shift, 0)) perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
 
@@ -151,8 +158,7 @@ const parallax = (e) => {
 }
 
 .blocker.active {
-	transform: translateX(-10.5em);
-	transition: .4s;
+	--shift: -10.5em;
 }
 
 .description {
@@ -227,20 +233,39 @@ const parallax = (e) => {
 	.container {
 		padding: 40px 0 80px;
 	}
-	.profile-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
-	.description-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
-	.blocker.active {
+	.blocker, .blocker.active {
 		transform: none;
-		transition: .4s;
+	}
+	// The card turns over
+	.profile-card, .description-card {
+		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
+		-webkit-backface-visibility: hidden;
+		backface-visibility: hidden;
+		transform: perspective(1400px) rotateY(0deg);
+		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+	}
+	.profile-card.active {
+		transform: perspective(1400px) rotateY(180deg);
+		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+		pointer-events: none;
 	}
 	.description-card {
 		position: absolute;
 		z-index: 4;
 		left: 0;
+	}
+	.fade-description-enter-from, .fade-description-leave-to {
+		opacity: 1;
+		transform: perspective(1400px) rotateY(-180deg);
+	}
+	.fade-description-enter-active, .fade-description-leave-active {
+		transition: transform .7s cubic-bezier(.4, .1, .2, 1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.profile-card, .profile-card.active, .description-card {
+		transition: none;
 	}
 }
 

@@ -1,9 +1,12 @@
 <template>
-    <div class="clipboard" :class="{'active': isActiveRef}" id="clip-box">Link copied to the clipboard</div>
+    <div class="clipboard" :class="{'active': isActiveRef}" id="clip-box">{{ language.t({en: 'Link copied to the clipboard', ja: 'リンクをコピーしました'}) }}</div>
 </template>
 
 <script setup>
 import { toRef } from 'vue';
+import useLanguageStore from '../../stores/LanguageStore';
+
+const language = useLanguageStore()
 
 const props = defineProps({
     isActive: Boolean

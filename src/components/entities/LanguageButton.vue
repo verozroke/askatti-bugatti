@@ -16,7 +16,8 @@ document.documentElement.lang = language.lang
 	-webkit-tap-highlight-color: transparent;
 	width: 50px;
 	height: 50px;
-	margin: 1em;
+	padding: 0;
+	margin: 14px;
 	border-radius: 50%;
 	display: flex;
 	justify-content: center;

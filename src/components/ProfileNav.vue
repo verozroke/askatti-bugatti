@@ -1,12 +1,14 @@
 <template>
     <div class="nav">
         <UIButtonLink
-            v-for="button in socialMediaStore.buttons" 
+            v-for="(button, index) in socialMediaStore.buttons" 
             :key="button.id" 
             :name="language.t(button.name)" 
             :link="button.link"
             :logoURL="button.logoURL"
             :half="button.half"
+            :logo-id="button.id"
+            :style="{animationDelay: `${0.15 + index * 0.06}s`}"
         />        
     </div>
 </template>

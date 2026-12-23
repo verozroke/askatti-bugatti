@@ -16,7 +16,7 @@ const useInfoStore = defineStore('infoStore', {
             {id: 'info', name: {en: 'Info', ja: '情報'}, fields: [
                 {key: {en: 'Age', ja: '年齢'}, value: '21'},
                 {key: {en: 'Sex', ja: '性別'}, value: {en: 'Male', ja: '男性'}},
-                {key: {en: 'Study', ja: '学業'}, value: {en: 'Master\'s student, AITU', ja: 'AITU 修士課程'}},
+                {key: {en: 'Study', ja: '学業'}, value: {en: 'Master\'s student, AITU', ja: 'アスタナIT大学 修士課程'}},
             ]},
             {id: 'skills', name: {en: 'Skills', ja: 'スキル'}, fields: [
                 {key: {en: 'Stack', ja: '技術'}, value: 'React, .NET, Vue3'},
@@ -30,9 +30,9 @@ const useInfoStore = defineStore('infoStore', {
                 {key: {en: 'isSniperMonkey', ja: 'スナイパーモンキー'}, value: 'True;'},
             ]},
             {id: 'favourites', name: {en: 'Favourites', ja: 'お気に入り'}, fields: [
-                {key: {en: 'Band', ja: 'バンド'}, value: 'Red Hot Chili Peppers'},
-                {key: {en: 'Games', ja: 'ゲーム'}, value: {en: 'Zero Escape & AI:The Somnium Files', ja: '極限脱出 & AI: ソムニウム ファイル'}},
-                {key: {en: 'Anime', ja: 'アニメ'}, value: {en: 'You\'re Under Arrest & Evangelion', ja: '逮捕しちゃうぞ & エヴァンゲリオン'}},
+                {key: {en: 'Music', ja: '音楽'}, value: {en: 'Zemfira', ja: 'ゼムフィーラ'}},
+                {key: {en: 'Games', ja: 'ゲーム'}, value: {en: 'The Witcher 3, Dota 2, Cyberpunk 2077, Deltarune', ja: 'ウィッチャー3、Dota 2、サイバーパンク2077、DELTARUNE'}},
+                {key: {en: 'Anime', ja: 'アニメ'}, value: {en: 'You\'re Under Arrest, Evangelion, Great Teacher Onizuka', ja: '逮捕しちゃうぞ、エヴァンゲリオン、GTO'}},
             ]},
             {id: 'languages', name: {en: 'Language-Knowing', ja: '言語'}, fields: [
                 {key: {en: 'English', ja: '英語'}, value: 'C1'},
@@ -53,7 +53,11 @@ const useInfoStore = defineStore('infoStore', {
                     .filter(rate => rate.episodes > 0)
                     .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
                 if (!last || last.anime.name.startsWith(config.NOW.watching.en)) return
-                this.watching = last.anime.name.split(': ')[0]
+                const name = last.anime.name.split(': ')[0]
+                this.watching = name
+                const details = await fetch(`https://shikimori.io/api/animes/${last.anime.id}`)
+                const japanese = details.ok ? (await details.json()).japanese?.[0] : null
+                if (japanese) this.watching = {en: name, ja: japanese}
             } catch { /* keep the default */ }
         }
     }

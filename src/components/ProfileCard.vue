@@ -5,20 +5,20 @@
 			<ProfileNav/>
             <div @click="() => (isMobile ? isLinksVisible = !isLinksVisible : '')" @mouseenter="() => ( !isMobile ? isLinksVisible = true : '')" @mouseleave="() => ( !isMobile ? isLinksVisible = false : '')" class="caption">
                 <transition name="caption-title">
-                    <div v-if="!isLinksVisible" class="caption__title">love ellen<p class="r">{{ '<3' }}</p></div>
+                    <div v-if="!isLinksVisible" class="caption__title">{{ language.t({en: 'love ellen', ja: 'エレン大好き'}) }}<p class="r">{{ '<3' }}</p></div>
                 </transition>
                 <transition name="clipboard">
                     <div v-if="isLinksVisible" class="clipboard-icons">
                         <div v-if="isMobile" class="clipboard-icons__row">
                             <a href="https://discordapp.com/users/505723504948412416" class="clipboard-icons__discord">
                                 <img :src="socialMediaStore.clippies[0].logoURL" alt="" id="discord">
-                                {{ socialMediaStore.clippies[0].name }}
+                                {{ language.t(socialMediaStore.clippies[0].name) }}
                             </a>
                         </div>
                         <div v-else class="clipboard-icons__row">
                             <div @click="$emit('clip', socialMediaStore.clippies[0].link)" class="clipboard-icons__discord">
                                 <img :src="socialMediaStore.clippies[0].logoURL" alt="" id="discord">
-                                {{ socialMediaStore.clippies[0].name }}
+                                {{ language.t(socialMediaStore.clippies[0].name) }}
                             </div>
                         </div>
                     </div>
@@ -33,6 +33,7 @@ import CardWrapper from './layouts/CardWrapper.vue';
 import ProfileNav from './ProfileNav.vue';
 import ProfileAvatar from './ProfileAvatar.vue';
 import useSocialMediaStore from '../stores/SocialMediaStore';
+import useLanguageStore from '../stores/LanguageStore';
 import { ref } from 'vue';
 
 
@@ -41,6 +42,7 @@ const props = defineProps({
 })
 
 const socialMediaStore = useSocialMediaStore()
+const language = useLanguageStore()
 
 
 const isLinksVisible = ref(false)
@@ -71,7 +73,7 @@ const isLinksVisible = ref(false)
 	border-radius: 0;
     
 	min-width: 20em; 
-	font-family: 'Montserrat', sans-serif;
+	font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 	letter-spacing: .5em;
     &__title {
         position: absolute;
@@ -80,7 +82,7 @@ const isLinksVisible = ref(false)
         align-items: center;
         text-align: center;
         border-radius: 0;
-        font-family: 'Montserrat', sans-serif;
+        font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
         letter-spacing: .5em;
         font-size: 16px;
     }
@@ -94,7 +96,7 @@ const isLinksVisible = ref(false)
 	text-align: center;
 	height: 3.3em;
 	min-width: 20em; 
-	font-family: 'Montserrat', sans-serif;
+	font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 	letter-spacing: .2em;
 	font-size: 12px;
 	&__row {
@@ -163,8 +165,18 @@ const isLinksVisible = ref(false)
     color: red;
     font-weight: 700;
     margin-left: 10px;
+    animation: heartbeat 1.6s ease-in-out infinite;
 }
 
 
 
+@keyframes heartbeat {
+    0%, 40%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(1.18); }
+    20% { transform: scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .r { animation: none; }
+}
 </style>
