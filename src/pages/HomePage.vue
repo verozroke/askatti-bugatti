@@ -134,9 +134,8 @@ const parallax = (e) => {
 
 .share-button {
 	position: absolute;
-	top: auto;
-	bottom: -25px;
-	right: -25px;
+	bottom: -11px;
+	right: -11px;
 }
 
 .container {

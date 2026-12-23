@@ -37,7 +37,7 @@ function changeTheme(event) {
 
 function applyTheme(themeName) {
     theme.value = themeName
-    document.querySelector('[title="theme"]').setAttribute('href', `/askatti-bugatti/theme-${themeName}.css`);
+    document.querySelector('[title="theme"]').setAttribute('href', `${import.meta.env.BASE_URL}theme-${themeName}.css`);
 }
 
 // The new theme opens as a circle from the button, where the browser can do it
@@ -68,7 +68,7 @@ applyTheme(theme.value)
 // The other background is needed for the first switch
 onMounted(() => {
     const other = theme.value === 'light' ? 'dark' : 'light'
-    setTimeout(() => { new Image().src = `/askatti-bugatti/img/bg/${other}.webp` }, 2000)
+    setTimeout(() => { new Image().src = `${import.meta.env.BASE_URL}img/bg/${other}.webp` }, 2000)
 })
 
 const timer = setInterval(() => {

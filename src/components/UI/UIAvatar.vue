@@ -14,7 +14,7 @@ const currentPicURL = ref(linkedList.head)
 const pic = ref(null)
 const freestyleMusic = new Audio()
 freestyleMusic.preload = 'none'
-freestyleMusic.src = '/askatti-bugatti/audio/freestyle.mp3'
+freestyleMusic.src = `${import.meta.env.BASE_URL}audio/freestyle.mp3`
 
 
 let clicksToAva = 0

@@ -1,5 +1,5 @@
 .container {
-    background-image: url("/askatti-bugatti/img/bg/dark.webp");
+    background-image: url("./img/bg/dark.webp");
     background-attachment: fixed;
     background-position: center;
 	transition: .4s;
