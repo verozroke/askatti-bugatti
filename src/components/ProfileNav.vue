@@ -22,13 +22,14 @@
         </div>
         <div class="nav__more">
             <ShelfSheet/>
-            <RouterLink to="/channel" class="more-button">{{ language.t({en: 'My channel', ja: 'チャンネル'}) }}</RouterLink>
+            <RouterLink to="/channel" class="more-button"><UIMoreIcon name="channel"/>{{ language.t({en: 'My channel', ja: 'チャンネル'}) }}</RouterLink>
             <GuestbookSheet/>
         </div>
     </div>
 </template>
 
 <script setup>
+import UIMoreIcon from './UI/UIMoreIcon.vue';
 import UIButtonLink from './UI/UIButtonLink.vue';
 import ShelfSheet from './ShelfSheet.vue';
 import { loadShelf } from '../helpers/shelf';
@@ -56,27 +57,35 @@ loadShelf()
     }
 }
 
-// Quiet text buttons, so the links above stay the main thing
+// Big and bright, so they ask to be pressed
 .nav__more {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 22px;
-    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    margin-top: 16px;
 }
 
 .nav__more :deep(.more-button) {
 	-webkit-tap-highlight-color: transparent;
-	display: block;
-	padding: 10px 4px;
-	line-height: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	line-height: 18px;
 	background: none;
 	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
-	font-size: 14px;
-	text-decoration: underline;
-	text-decoration-color: currentColor;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 5px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	&:active .tile {
+		transform: scale(.92);
+	}
+}
+
+@media (hover: hover) {
+	.nav__more :deep(.more-button:hover .tile) {
+		transform: translateY(-4px) rotate(-4deg);
+	}
 }
 
 .social {

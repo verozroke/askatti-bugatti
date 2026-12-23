@@ -1,5 +1,5 @@
 <template>
-    <SheetWrapper :label="language.t({en: 'My shelf', ja: '好きなもの'})">
+    <SheetWrapper icon="shelf" :label="language.t({en: 'My shelf', ja: '好きなもの'})">
         <div class="shelf" :aria-busy="!ready">
             <i v-for="n in ready ? 0 : 4" :key="`empty-${n}`" class="shelf__item"/>
             <button

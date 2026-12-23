@@ -1,7 +1,7 @@
 <template>
     <!-- One root element, as in ShareButton -->
     <div class="more">
-        <button class="more-button" @click="open">{{ label }}</button>
+        <button class="more-button" @click="open"><UIMoreIcon :name="icon"/>{{ label }}</button>
         <Teleport to="body">
             <dialog ref="dialog" class="sheet" :aria-label="label" @click.self="dialog.close()">
                 <div class="sheet__body">
@@ -20,9 +20,10 @@
 
 <script setup>
 import { ref } from 'vue';
+import UIMoreIcon from '../UI/UIMoreIcon.vue';
 import useLanguageStore from '../../stores/LanguageStore';
 
-defineProps({label: String})
+defineProps({label: String, icon: String})
 const emit = defineEmits(['open'])
 
 const language = useLanguageStore()

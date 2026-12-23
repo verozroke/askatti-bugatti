@@ -1,6 +1,6 @@
 <template>
     <!-- Hidden where there is no server behind the page -->
-    <SheetWrapper v-if="available" :label="language.t({en: 'Guestbook', ja: 'ゲストブック'})" @open="openedAt = Date.now()">
+    <SheetWrapper icon="guestbook" v-if="available" :label="language.t({en: 'Guestbook', ja: 'ゲストブック'})" @open="openedAt = Date.now()">
         <button class="hello" :disabled="saidHello || sayingHello" @click="sayHello">
             {{ saidHello ? language.t({en: 'Hi to you too!', ja: 'こんにちは！'}) : language.t({en: 'Say hi', ja: 'あいさつする'}) }}
             <span v-if="hello">{{ hello }}</span>
