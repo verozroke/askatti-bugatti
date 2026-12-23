@@ -10,7 +10,7 @@
                 @click="selected = item"
             >
                 <span>{{ language.t(item.name) }}</span>
-                <img :src="item.cover" alt="" referrerpolicy="no-referrer" @error="$event.target.remove()">
+                <img :src="item.cover" alt="" loading="lazy" referrerpolicy="no-referrer" @error="$event.target.remove()">
             </button>
         </div>
         <div class="about">
@@ -19,17 +19,7 @@
             <p v-if="selected.note">{{ language.t(selected.note) }}</p>
         </div>
 
-        <template v-if="config.SONG">
-            <h3>{{ language.t({en: 'Song of the week', ja: '今週の一曲'}) }}</h3>
-            <a class="song" :href="config.SONG.link" target="_blank" rel="noopener">
-                <img :src="config.SONG.cover" alt="" referrerpolicy="no-referrer" @error="$event.target.remove()">
-                <span>
-                    <b>{{ language.t(config.SONG.name) }}</b>
-                    {{ language.t(config.SONG.artist) }}
-                </span>
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h9v9M16 4 4 16"/></svg>
-            </a>
-        </template>
+        <SongBlock/>
 
         <template v-if="config.PHOTOS.length">
             <h3>{{ language.t({en: 'Snapshots', ja: '写真'}) }}</h3>
@@ -48,6 +38,7 @@
 <script setup>
 import { ref } from 'vue';
 import SheetWrapper from './layouts/SheetWrapper.vue';
+import SongBlock from './SongBlock.vue';
 import config from '../params';
 import useLanguageStore from '../stores/LanguageStore';
 
@@ -57,13 +48,20 @@ const selected = ref(config.SHELF[0])
 
 <style lang="scss" scoped>
 .shelf {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	display: flex;
 	gap: 10px;
+	margin: -6px -24px 0;
+	padding: 10px 24px 12px;
+	overflow-x: auto;
+	scroll-padding: 24px;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(128, 128, 128, .5) transparent;
 	&__item {
 		-webkit-tap-highlight-color: transparent;
 		position: relative;
-		aspect-ratio: 2 / 3;
+		flex: none;
+		width: 92px;
+		height: 138px;
 		border-radius: 10px;
 		overflow: hidden;
 		background: var(--soft);
@@ -93,7 +91,7 @@ const selected = ref(config.SHELF[0])
 
 .about {
 	min-height: 44px;
-	margin-top: 14px;
+	margin-top: 6px;
 	& a {
 		display: block;
 		font-size: 17px;
@@ -112,32 +110,6 @@ h3 {
 	margin: 24px 0 10px;
 	font-size: 15px;
 	font-weight: 700;
-}
-
-.song {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	padding: 10px;
-	border-radius: 16px;
-	background: var(--soft);
-	color: inherit;
-	& img {
-		width: 64px;
-		height: 64px;
-		border-radius: 10px;
-	}
-	& span {
-		flex: 1;
-	}
-	& b {
-		display: block;
-		font-size: 17px;
-	}
-	& svg {
-		margin-right: 8px;
-		opacity: .6;
-	}
 }
 
 .photos {

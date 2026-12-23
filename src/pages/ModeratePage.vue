@@ -1,11 +1,12 @@
 <template>
     <main class="moderate">
-        <h1>Гостевая книга</h1>
+        <h1>Моя визитка</h1>
         <p v-if="state === 'loading'">Загружаю…</p>
-        <p v-else-if="state === 'closed'">Записи одобряются по адресу, который открывается только с твоим входом в Vercel: <a :href="LOCKED_URL">открыть</a>.</p>
+        <p v-else-if="state === 'closed'">Песни и записи меняются по адресу, который открывается только с твоим входом в Vercel: <a :href="LOCKED_URL">открыть</a>.</p>
         <p v-else-if="state === 'failed'">Не получилось. Обнови страницу и попробуй ещё раз.</p>
         <template v-if="state === 'ready' || state === 'saving'">
-            <h2>Ждут решения: {{ pending.length }}</h2>
+            <SongManager/>
+            <h2>Гостевая книга, ждут решения: {{ pending.length }}</h2>
             <article v-for="entry in pending" :key="entry.id">
                 <b>{{ entry.name }}</b> <time>{{ entry.date }}</time>
                 <p>{{ entry.text }}</p>
@@ -24,6 +25,7 @@
 
 <script setup>
 import { ref } from 'vue';
+import SongManager from '../components/SongManager.vue';
 
 const LOCKED_URL = 'https://verozroke-verozrokes-projects.vercel.app/#/moderate'
 const state = ref('loading')

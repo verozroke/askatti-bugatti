@@ -1,15 +1,5 @@
 import { json, read, sameOrigin, update } from './_lib/store.js'
-
-// Moderation answers only on addresses that Vercel itself keeps behind a sign-in to the owner's
-// account (Settings > Deployment Protection, "Standard Protection"). Never add the public address here,
-// and don't switch that protection off: it is the lock.
-const LOCKED = [
-    'verozroke-verozrokes-projects.vercel.app',
-    process.env.VERCEL_URL,
-    process.env.VERCEL_BRANCH_URL,
-].filter(host => host && host !== 'verozroke.vercel.app')
-
-const locked = (request) => LOCKED.includes(new URL(request.url).host)
+import { locked } from './_lib/locked.js'
 
 const load = async () => {
     const [pending, approved] = await Promise.all([
