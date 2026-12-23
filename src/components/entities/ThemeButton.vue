@@ -7,7 +7,7 @@
 
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
-import { theme, reducedMotion } from '../../helpers/theme';
+import { background, theme, reducedMotion } from '../../helpers/theme';
 import config from '../../params';
 
 // Light during the day in Astana, dark at night. A click on the button wins until the tab is closed.
@@ -37,6 +37,7 @@ function changeTheme(event) {
 
 function applyTheme(themeName) {
     theme.value = themeName
+    background.value = null
     document.querySelector('[title="theme"]').setAttribute('href', `${import.meta.env.BASE_URL}theme-${themeName}.css`);
 }
 

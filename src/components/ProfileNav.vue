@@ -20,11 +20,17 @@
                 target="_blank"
             ><img :src="icon.logoURL" alt=""></a>
         </div>
+        <div class="nav__more">
+            <ShelfSheet/>
+            <GuestbookSheet/>
+        </div>
     </div>
 </template>
 
 <script setup>
 import UIButtonLink from './UI/UIButtonLink.vue';
+import ShelfSheet from './ShelfSheet.vue';
+import GuestbookSheet from './GuestbookSheet.vue';
 import useSocialMediaStore from '../stores/SocialMediaStore';
 import useLanguageStore from '../stores/LanguageStore';
 const socialMediaStore = useSocialMediaStore()
@@ -43,6 +49,14 @@ const language = useLanguageStore()
         justify-content: space-between;
         margin-top: 14px;
     }
+}
+
+// Quiet text buttons, so the links above stay the main thing
+.nav__more {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 12px;
 }
 
 .social {

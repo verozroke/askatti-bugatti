@@ -213,3 +213,14 @@ askhat {
 .profile__clock {
 	color: rgb(190, 190, 198);
 }
+
+.sheet {
+	color: rgb(232, 232, 238);
+	background: #1f1f26;
+	--accent: #ff6f9c;
+	--soft: rgba(255, 255, 255, .08);
+}
+
+.more-button {
+	color: rgb(200, 200, 208);
+}

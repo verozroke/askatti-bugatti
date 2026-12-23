@@ -44,7 +44,11 @@
                             ></button>
                         </div>
                         <button v-if="canShare" class="qr__main" @click="share">{{ language.t({en: 'Share', ja: 'シェア'}) }}</button>
-                        <button :class="canShare ? 'qr__second' : 'qr__main'" @click="copy">{{ copied ? language.t({en: 'Copied', ja: 'コピーしました'}) : language.t({en: 'Copy link', ja: 'リンクをコピー'}) }}</button>
+                        <button v-else class="qr__main" @click="copy">{{ copyLabel }}</button>
+                        <div class="qr__row">
+                            <button v-if="canShare" class="qr__second" @click="copy">{{ copyLabel }}</button>
+                            <button v-if="canSave" class="qr__second" @click="save">{{ language.t({en: 'Save contact', ja: '連絡先に保存'}) }}</button>
+                        </div>
                     </div>
                 </div>
             </dialog>
@@ -72,6 +76,10 @@ const dialog = ref(null)
 const copied = ref(false)
 const selected = ref(null)
 const color = computed(() => COLORS[selected.value ?? (theme.value === 'light' ? 0 : 1)])
+const copyLabel = computed(() => copied.value ? language.t({en: 'Copied', ja: 'コピーしました'}) : language.t({en: 'Copy link', ja: 'リンクをコピー'}))
+// The server puts the contact file together, so nothing in the page's code holds the number
+const canSave = !location.hostname.endsWith('github.io')
+const save = () => location.assign('/api/contact')
 const canShare = Boolean(navigator.share)
 
 const open = () => dialog.value.showModal()
@@ -215,7 +223,16 @@ const copy = async () => {
 		background: var(--from);
 		color: #fff;
 	}
+	&__row {
+		display: flex;
+		& > * {
+			flex: 1;
+		}
+	}
 	&__second {
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		background: transparent;
 		color: var(--from);
 	}

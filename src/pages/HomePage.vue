@@ -1,7 +1,8 @@
 <template>
-    <div @mousemove="parallax($event)" ref="container" class="container">
+    <div @mousemove="parallax($event)" ref="container" class="container" :style="background && {backgroundImage: `url(${base}img/bg/${background}.webp)`}">
 		<ClipboardWindow :is-active="isClipActive"/>
         <Version/>
+		<BackgroundPicker/>
 		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
 			<ThemeButton class="theme"/>
 			<LanguageButton class="language-button"/>
@@ -25,7 +26,8 @@ import LanguageButton from '../components/entities/LanguageButton.vue';
 import ShareButton from '../components/entities/ShareButton.vue';
 import Version from '../components/entities/Version.vue';
 import { nextTick, onUnmounted, ref } from 'vue';
-import { reducedMotion } from '../helpers/theme';
+import BackgroundPicker from '../components/entities/BackgroundPicker.vue';
+import { background, reducedMotion } from '../helpers/theme';
 import ProfileCard from '../components/ProfileCard.vue';
 import DescriptionCard from '../components/DescriptionCard.vue';
 import BookmarkButton from '../components/entities/BookmarkButton.vue';
@@ -85,6 +87,7 @@ const cardOpen = async () => {
 	}
 }
 
+const base = import.meta.env.BASE_URL
 const container = ref(null)
 const parallax = (e) => {
 	if(!isMobile.value) {
