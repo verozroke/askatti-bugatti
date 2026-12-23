@@ -111,6 +111,7 @@ header {
 		width: 44px;
 		height: 44px;
 		border-radius: 50%;
+		background: rgba(128, 128, 128, .22);
 	}
 	& h2 {
 		flex: 1;
@@ -170,6 +171,7 @@ article {
 	& button {
 		height: 44px;
 		padding: 0 16px;
+		background: none;
 		text-decoration: underline;
 		text-underline-offset: 4px;
 	}
