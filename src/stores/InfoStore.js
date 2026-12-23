@@ -32,8 +32,8 @@ const useInfoStore = defineStore('infoStore', {
             ]},
             {id: 'favourites', name: {en: 'Favourites', ja: 'お気に入り'}, fields: [
                 {key: {en: 'Music', ja: '音楽'}, value: {en: 'Zemfira', ja: 'ゼムフィーラ'}},
-                {key: {en: 'Games', ja: 'ゲーム'}, value: {en: 'The Witcher 3, Dota 2, Cyberpunk 2077, Deltarune', ja: 'ウィッチャー3、Dota 2、サイバーパンク2077、DELTARUNE'}},
-                {key: {en: 'Anime', ja: 'アニメ'}, value: {en: 'You\'re Under Arrest, Evangelion, Great Teacher Onizuka', ja: '逮捕しちゃうぞ、エヴァンゲリオン、GTO'}},
+                {key: {en: 'Games', ja: 'ゲーム'}, value: {en: 'Dota 2, Deltarune', ja: 'Dota 2、DELTARUNE'}},
+                {key: {en: 'Anime', ja: 'アニメ'}, value: {en: 'You\'re Under Arrest, Great Teacher Onizuka', ja: '逮捕しちゃうぞ、GTO'}},
             ]},
             {id: 'languages', name: {en: 'Language-Knowing', ja: '言語'}, fields: [
                 {key: {en: 'English', ja: '英語'}, value: 'C1'},
