@@ -190,6 +190,13 @@ article {
 	}
 }
 
+@media only screen and (max-width: 767px) {
+	.feed {
+		height: calc(100vh - 96px);
+		height: calc(100dvh - 96px);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.feed__spinner {
 		animation-duration: 3s;

@@ -60,13 +60,16 @@ loadShelf()
 .nav__more {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 22px;
     margin-top: 12px;
 }
 
 .nav__more :deep(.more-button) {
 	-webkit-tap-highlight-color: transparent;
+	display: block;
 	padding: 10px 4px;
+	line-height: 20px;
 	background: none;
 	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
 	font-size: 14px;
