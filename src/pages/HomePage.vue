@@ -1,7 +1,7 @@
 <template>
-    <div @mousemove="parallax($event)" ref="container" class="container" :style="background && {backgroundImage: `url(${base}img/bg/${background}.webp)`}">
-        <Version/>
-		<BackgroundPicker/>
+    <div @mousemove="parallax($event)" ref="container" class="container" :class="{'container--gallery': isFeedOpen}" :style="background && {backgroundImage: `url(${background})`}">
+        <Version v-if="!isFeedOpen"/>
+		<BackgroundPicker v-if="!isFeedOpen"/>
 		<transition name="feed">
 			<ChannelFeed v-if="isFeedOpen" @close="closeFeed"/>
 		</transition>
@@ -26,7 +26,7 @@ import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
 import ShareButton from '../components/entities/ShareButton.vue';
 import Version from '../components/entities/Version.vue';
-import { computed, defineAsyncComponent, nextTick, onUnmounted, ref } from 'vue';
+import { computed, defineAsyncComponent, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import BackgroundPicker from '../components/entities/BackgroundPicker.vue';
 import { background, reducedMotion } from '../helpers/theme';
@@ -51,6 +51,7 @@ const ChannelFeed = defineAsyncComponent(() => import('../components/ChannelFeed
 const route = useRoute()
 const router = useRouter()
 const isFeedOpen = computed(() => route.params.view === 'channel')
+watch(isFeedOpen, () => window.scrollTo(0, 0), {flush: 'post'})
 const closeFeed = () => (window.history.state?.back ? router.back() : router.replace('/'))
 
 const isCardOpen = ref(false)
@@ -84,7 +85,6 @@ const cardOpen = async () => {
 	}
 }
 
-const base = import.meta.env.BASE_URL
 const container = ref(null)
 const parallax = (e) => {
 	if(!isMobile.value) {
@@ -153,6 +153,12 @@ const parallax = (e) => {
 	// object-fit: fill;
 }
 
+
+.container--gallery, .container--gallery.container {
+	padding: 0;
+	align-items: stretch;
+	overflow: visible;
+}
 
 .bookmark-button {
 	position: absolute;

@@ -2,6 +2,7 @@ import { ref } from 'vue';
 
 export const shelf = ref([])
 export const photos = ref([])
+export const backgrounds = ref([])
 export const ready = ref(false)
 export const image = (path) => `/api/image?f=${path}`
 
@@ -17,6 +18,7 @@ export const loadShelf = () => {
         .then(data => {
             shelf.value = data.shelf
             photos.value = data.photos
+            backgrounds.value = data.backgrounds ?? []
         })
         .catch(() => { loading = undefined })
         .finally(() => { ready.value = true })

@@ -1,50 +1,93 @@
 <template>
-    <section class="feed card" :aria-label="config.CHANNEL.name">
+    <section class="feed" :aria-label="config.CHANNEL.name">
         <header>
-            <button ref="back" :aria-label="language.t({en: 'Back to the card', ja: 'カードに戻る'})" @click="emit('close')">
+            <button ref="back" class="round" :aria-label="language.t({en: 'Back to the card', ja: 'カードに戻る'})" @click="emit('close')">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11H4M10 5l-6 6 6 6"/></svg>
             </button>
-            <h2 class="profile__nickname">{{ config.CHANNEL.name }}</h2>
+            <h2>{{ config.CHANNEL.name }}</h2>
             <a :href="config.CHANNEL.link" target="_blank" rel="noopener">{{ config.CHANNEL.handle }}</a>
         </header>
-        <div ref="list" class="feed__list" tabindex="-1">
-            <article v-for="photo in photos" :key="photo.id">
-                <a :href="`${config.CHANNEL.link}/${photo.id}`" target="_blank" rel="noopener">
+        <div class="columns">
+            <div v-for="(column, index) in columns" :key="index">
+                <RouterLink
+                    v-for="photo in column"
+                    :key="photo.id"
+                    :to="`/channel/${photo.id}`"
+                    :aria-label="photo.text || language.t({en: `Photo, ${date(photo.date)}`, ja: `写真、${date(photo.date)}`})"
+                    :style="{aspectRatio: photo.ratio ?? 1}"
+                >
                     <img
-                        :src="`/api/feed?image=${photo.id}`"
-                        :alt="photo.text || language.t({en: `Photo, ${date(photo.date)}`, ja: `写真、${date(photo.date)}`})"
-                        :style="{aspectRatio: photo.ratio ?? 'auto'}"
+                        :src="`/api/feed?image=${photo.id}&w=480`"
+                        :srcset="`/api/feed?image=${photo.id}&w=480 480w, /api/feed?image=${photo.id} 800w`"
+                        sizes="(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 340px"
+                        alt=""
                         loading="lazy"
                         decoding="async"
                     >
-                </a>
-                <p v-if="photo.text">{{ photo.text }}</p>
-                <time :datetime="photo.date">{{ date(photo.date) }}</time>
-            </article>
-            <div ref="end" class="feed__end">
-                <span v-if="state === 'loading'" class="feed__spinner" role="status" :aria-label="language.t({en: 'Loading', ja: '読み込み中'})"/>
-                <button v-else-if="state === 'failed'" @click="load">{{ language.t({en: 'Didn\'t load. Try again', ja: 'もう一度読み込む'}) }}</button>
+                </RouterLink>
             </div>
         </div>
+        <div ref="end" class="end">
+            <span v-if="state === 'loading'" class="spinner" role="status" :aria-label="language.t({en: 'Loading', ja: '読み込み中'})"/>
+            <button v-else-if="state === 'failed'" @click="load">{{ language.t({en: 'Didn\'t load. Try again', ja: 'もう一度読み込む'}) }}</button>
+        </div>
+        <ChannelPhoto
+            v-if="opened"
+            :photo="opened"
+            :date="date(opened.date)"
+            :has-previous="position > 0"
+            :has-next="position >= 0 && position < photos.length - 1"
+            @step="step"
+            @close="closePhoto"
+        />
     </section>
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import ChannelPhoto from './ChannelPhoto.vue';
 import config from '../params';
 import useLanguageStore from '../stores/LanguageStore';
 
 const emit = defineEmits(['close'])
 const language = useLanguageStore()
+const route = useRoute()
+const router = useRouter()
 const photos = ref([])
 const state = ref('idle')
 const back = ref(null)
-const list = ref(null)
 const end = ref(null)
 let before = ''
 let observer
 
 const date = (text) => (text ? new Date(text).toLocaleDateString(language.lang === 'ja' ? 'ja-JP' : 'en-GB', {day: 'numeric', month: 'long', timeZone: 'Asia/Almaty'}) : '')
+
+// Two columns on a phone, up to four on a wide screen. Each photo goes to the shortest one.
+const queries = ['(min-width: 768px)', '(min-width: 1200px)'].map(query => window.matchMedia(query))
+const count = ref(0)
+const measure = () => { count.value = 2 + queries.filter(query => query.matches).length }
+measure()
+const columns = computed(() => {
+    const lists = Array.from({length: count.value}, () => [])
+    const heights = lists.map(() => 0)
+    for (const photo of photos.value) {
+        const shortest = heights.indexOf(Math.min(...heights))
+        lists[shortest].push(photo)
+        heights[shortest] += 1 / (photo.ratio ?? 1)
+    }
+    return lists
+})
+
+// An opened photo has an address of its own, so Back closes it
+const position = computed(() => photos.value.findIndex(photo => photo.id === Number(route.params.photo)))
+const opened = computed(() => (route.params.photo ? photos.value[position.value] ?? {id: Number(route.params.photo)} : null))
+const step = (by) => {
+    const next = photos.value[position.value + by]
+    if (next) router.replace(`/channel/${next.id}`)
+    if (position.value + by >= photos.value.length - 4) load()
+}
+const closePhoto = () => (window.history.state?.back ? router.back() : router.replace('/channel'))
 
 const load = async () => {
     if (state.value === 'loading' || state.value === 'done') return
@@ -59,7 +102,7 @@ const load = async () => {
         const isLast = !data.before || data.before === before
         before = data.before
         state.value = isLast ? 'done' : 'idle'
-        // Seen again only when it leaves the view and comes back, so look anew
+        // Reported again only after it leaves the view, so look anew
         observer?.unobserve(end.value)
         if (!isLast) observer?.observe(end.value)
     } catch {
@@ -68,20 +111,22 @@ const load = async () => {
 }
 
 const onKey = (event) => {
-    if (event.key === 'Escape') emit('close')
+    if (event.key === 'Escape' && !opened.value) emit('close')
 }
 
 onMounted(() => {
     back.value.focus({preventScroll: true})
     window.addEventListener('keydown', onKey)
+    queries.forEach(query => query.addEventListener('change', measure))
     observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting && state.value === 'idle') load()
-    }, {root: list.value, rootMargin: '800px'})
+    }, {rootMargin: '1200px'})
     observer.observe(end.value)
 })
 
 onUnmounted(() => {
     window.removeEventListener('keydown', onKey)
+    queries.forEach(query => query.removeEventListener('change', measure))
     observer?.disconnect()
     observer = undefined
 })
@@ -89,85 +134,78 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .feed {
-	display: flex;
-	flex-direction: column;
-	width: min(460px, 100vw - 24px);
-	height: calc(100vh - 80px);
-	height: calc(100dvh - 80px);
-	border-radius: 24px;
-	overflow: hidden;
-	-webkit-backdrop-filter: blur(18px) saturate(1.3);
-	backdrop-filter: blur(18px) saturate(1.3);
+	--gap: 6px;
+	width: 100%;
+	min-height: 100vh;
+	padding: 0 var(--gap) var(--gap);
+}
+
+header, .columns {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
 }
 
 header {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	padding: 10px 18px 10px 10px;
-	& button {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		background: rgba(128, 128, 128, .22);
-	}
+	gap: 14px;
+	padding: 14px 10px;
 	& h2 {
 		flex: 1;
-		font-size: 20px;
+		font-size: 24px;
 		font-weight: 700;
 	}
 	& a {
-		font-size: 14px;
+		padding: 10px 0;
+		font-size: 15px;
 		opacity: .75;
 	}
 }
 
-button, header a {
+button, a {
 	-webkit-tap-highlight-color: transparent;
 	color: inherit;
-	cursor: pointer;
 }
 
-.feed__list {
-	flex: 1;
-	overflow-y: auto;
-	overscroll-behavior: contain;
-	scrollbar-width: thin;
-	scrollbar-color: rgba(128, 128, 128, .5) transparent;
-	outline: none;
+.round {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: rgba(128, 128, 128, .22);
 }
 
-article {
-	padding-bottom: 22px;
+.columns {
+	display: flex;
+	gap: var(--gap);
+	& > div {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+	}
 	& a {
 		display: block;
+		border-radius: 10px;
+		overflow: hidden;
+		background: rgba(128, 128, 128, .2);
 	}
 	& img {
 		display: block;
 		width: 100%;
-		min-height: 120px;
+		height: 100%;
 		object-fit: cover;
-		background: rgba(128, 128, 128, .2);
-	}
-	& p {
-		padding: 10px 18px 0;
-		white-space: pre-line;
-		overflow-wrap: anywhere;
-	}
-	& time {
-		display: block;
-		padding: 6px 18px 0;
-		font-size: 13px;
-		opacity: .65;
+		transition: transform .4s ease-out;
 	}
 }
 
-.feed__end {
+.end {
 	display: grid;
 	place-items: center;
-	min-height: 60px;
+	min-height: 70px;
 	& button {
 		height: 44px;
 		padding: 0 16px;
@@ -177,7 +215,7 @@ article {
 	}
 }
 
-.feed__spinner {
+.spinner {
 	width: 26px;
 	height: 26px;
 	border: 2px solid currentColor;
@@ -192,15 +230,27 @@ article {
 	}
 }
 
-@media only screen and (max-width: 767px) {
+@media only screen and (min-width: 768px) {
 	.feed {
-		height: calc(100vh - 96px);
-		height: calc(100dvh - 96px);
+		--gap: 12px;
+		padding: 0 24px 24px;
+	}
+	header {
+		padding: 20px 0;
+	}
+	.columns a {
+		border-radius: 14px;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.columns a:hover img {
+		transform: scale(1.03);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.feed__spinner {
+	.spinner {
 		animation-duration: 3s;
 	}
 }

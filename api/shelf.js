@@ -1,14 +1,14 @@
 import { json, read, sameOrigin, update } from './_lib/store.js'
 import { locked } from './_lib/locked.js'
-import { removeImages, saveCover, savePhoto } from './_lib/image.js'
+import { removeImages, saveBackground, saveCover, savePhoto } from './_lib/image.js'
 import { sources } from './_lib/titles.js'
 
-const FILES = { shelf: 'shelf.json', photos: 'photos.json' }
-const LIMIT = 60
+const FILES = { shelf: 'shelf.json', photos: 'photos.json', backgrounds: 'backgrounds.json' }
+const LIMITS = { shelf: 60, photos: 60, backgrounds: 10 }
 
 const load = async (fresh) => {
-    const [shelf, photos] = await Promise.all(Object.values(FILES).map(name => read(name, [], { fresh })))
-    return { shelf: shelf.data, photos: photos.data }
+    const [shelf, photos, backgrounds] = await Promise.all(Object.values(FILES).map(name => read(name, [], { fresh })))
+    return { shelf: shelf.data, photos: photos.data, backgrounds: backgrounds.data }
 }
 
 // Everyone gets the shelf. Searching works on the owner's address only.
@@ -72,13 +72,14 @@ export async function POST(request) {
     if (!locked(request)) return json({ error: 'not found' }, 404)
     if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403)
     try {
-        const { shelf, photos } = await load(true)
+        const lists = await load(true)
         const isPicture = request.headers.get('content-type')?.startsWith('image/')
-        const body = isPicture ? { action: 'upload' } : await request.json().catch(() => ({}))
-        const target = { 'add-title': shelf, upload: photos }[body.action]
-        if (target?.length >= LIMIT) return json({ error: 'full' }, 409)
+        const body = isPicture ? {} : await request.json().catch(() => ({}))
+        const target = isPicture ? (new URL(request.url).searchParams.get('to') === 'backgrounds' ? 'backgrounds' : 'photos') : { 'add-title': 'shelf' }[body.action]
+        if (target && lists[target].length >= LIMITS[target]) return json({ error: 'full' }, 409)
         if (isPicture) {
-            await add('photos', await savePhoto(Buffer.from(await request.arrayBuffer())))
+            const picture = Buffer.from(await request.arrayBuffer())
+            await add(target, target === 'photos' ? await savePhoto(picture) : await saveBackground(picture))
         } else {
             if (!Object.hasOwn(actions, body.action ?? '')) return json({ error: 'unknown action' }, 400)
             const problem = await actions[body.action](body)

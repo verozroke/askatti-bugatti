@@ -28,7 +28,7 @@
         <h2>Снимки: {{ photos.length }}</h2>
         <label class="upload">
             Загрузить с телефона
-            <input type="file" accept="image/*" multiple :disabled="busy" @change="upload">
+            <input type="file" accept="image/*" multiple :disabled="busy" @change="upload($event)">
         </label>
         <p v-if="message" role="status">{{ message }}</p>
         <div class="grid">
@@ -38,6 +38,22 @@
                     <button :disabled="busy || !index" class="quiet small" aria-label="Раньше" @click="act({action: 'move', list: 'photos', id: photo.id, by: -1})">←</button>
                     <button :disabled="busy || index === photos.length - 1" class="quiet small" aria-label="Позже" @click="act({action: 'move', list: 'photos', id: photo.id, by: 1})">→</button>
                     <button :disabled="busy" class="quiet small" aria-label="Удалить" @click="remove('photos', photo.id)">✕</button>
+                </div>
+            </figure>
+        </div>
+
+        <h2>Фоны: {{ backgrounds.length }}</h2>
+        <p>Лучше всего горизонтальные картинки от 1920 пикселей, где главное не по центру: середину закрывает карточка.</p>
+        <label class="upload">
+            Добавить фон
+            <input type="file" accept="image/*" multiple :disabled="busy" @change="upload($event, 'backgrounds')">
+        </label>
+        <div class="grid">
+            <figure v-for="(item, index) in backgrounds" :key="item.id">
+                <img :src="image(item.full)" alt="" loading="lazy">
+                <div>
+                    <button :disabled="busy || !index" class="quiet small" aria-label="Раньше" @click="act({action: 'move', list: 'backgrounds', id: item.id, by: -1})">←</button>
+                    <button :disabled="busy" class="quiet small" aria-label="Удалить" @click="remove('backgrounds', item.id)">✕</button>
                 </div>
             </figure>
         </div>
@@ -52,6 +68,7 @@ import { image } from '../helpers/shelf';
 const { busy, message, call, post } = useAdmin()
 const shelf = ref([])
 const photos = ref([])
+const backgrounds = ref([])
 const source = ref('anime')
 const query = ref('')
 const found = ref([])
@@ -60,6 +77,7 @@ const show = (data, done) => {
     if (!data) return false
     shelf.value = data.shelf
     photos.value = data.photos
+    backgrounds.value = data.backgrounds
     if (done) message.value = done
     return true
 }
@@ -85,9 +103,9 @@ const addTitle = async ({source, id}) => {
 }
 
 // Made smaller on the phone: quicker to send, and the location stays out
-const shrink = async (file) => {
+const shrink = async (file, side) => {
     const picture = await createImageBitmap(file)
-    const scale = Math.min(1, 1600 / Math.max(picture.width, picture.height))
+    const scale = Math.min(1, side / Math.max(picture.width, picture.height))
     const canvas = document.createElement('canvas')
     canvas.width = Math.round(picture.width * scale)
     canvas.height = Math.round(picture.height * scale)
@@ -95,17 +113,17 @@ const shrink = async (file) => {
     return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('empty'))), 'image/jpeg', .9))
 }
 
-const upload = async ({target}) => {
+const upload = async ({target}, list = 'photos') => {
     const files = [...target.files]
     target.value = ''
     let sent = 0
     for (const file of files) {
-        const body = await shrink(file).catch(() => null)
+        const body = await shrink(file, list === 'photos' ? 1600 : 1920).catch(() => null)
         if (!body) {
             message.value = `Не смог открыть «${file.name}», попробуй JPEG или PNG.`
             return
         }
-        if (!show(await call('/api/shelf', {method: 'POST', headers: {'Content-Type': 'image/jpeg'}, body}))) return
+        if (!show(await call(`/api/shelf?to=${list}`, {method: 'POST', headers: {'Content-Type': 'image/jpeg'}, body}))) return
         sent++
         message.value = `Загружено: ${sent} из ${files.length}`
     }

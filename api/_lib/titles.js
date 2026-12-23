@@ -5,7 +5,7 @@ const SHIKIMORI = 'https://shikimori.io'
 const STEAM = 'https://store.steampowered.com'
 
 const ask = async (url) => {
-    const response = await fetch(url, { headers: { 'User-Agent': 'verozroke-card' }, signal: AbortSignal.timeout(10000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; link-card/1.0)' }, signal: AbortSignal.timeout(10000) })
     if (!response.ok) throw new Error(`${new URL(url).host} answered ${response.status}`)
     return response.json()
 }

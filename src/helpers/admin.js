@@ -11,7 +11,7 @@ export default () => {
         try {
             const response = await fetch(url, options)
             if (response.status === 409) {
-                message.value = 'Здесь уже 60 штук, сначала удали что-нибудь.'
+                message.value = 'Места больше нет, сначала удали что-нибудь.'
                 return null
             }
             if (!response.ok) throw new Error(response.status)

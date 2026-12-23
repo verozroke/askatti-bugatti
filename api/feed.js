@@ -6,7 +6,7 @@ import { readChannel } from './_lib/channel.js'
 const HIDDEN = 'hidden.json'
 const number = (text) => (/^\d{1,9}$/.test(text ?? '') ? Number(text) : null)
 
-// The channel as a feed. Nothing is stored here but the numbers of hidden photos:
+// The channel as a gallery. Nothing is stored here but the numbers of hidden photos:
 // Vercel keeps the small copies of the pictures near the visitors for a week.
 export async function GET(request) {
     const query = new URL(request.url).searchParams
@@ -18,7 +18,7 @@ export async function GET(request) {
             const seen = id !== null && (owner || !hidden.includes(id))
             const photo = seen ? (await readChannel(id + 1)).photos.find(item => item.id === id) : null
             if (!photo) return new Response('not found', { status: 404 })
-            return new Response(await shrink(await download(photo.src)), {
+            return new Response(await shrink(await download(photo.src), query.get('w') === '480' ? 480 : 800), {
                 headers: { 'Content-Type': 'image/webp', 'Cache-Control': owner ? 'private, max-age=3600' : 'public, max-age=86400, s-maxage=604800' },
             })
         }
