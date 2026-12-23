@@ -105,8 +105,10 @@ footer {
 	text-align: center;
 	& p {
 		width: 100%;
-		max-height: 4.5em;
-		overflow: auto;
+		max-height: 6em;
+		line-height: 1.5;
+		overflow-y: auto;
+		scrollbar-width: none;
 		white-space: pre-line;
 	}
 	& time {
