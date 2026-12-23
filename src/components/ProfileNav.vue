@@ -3,7 +3,7 @@
         <UIButtonLink
             v-for="button in socialMediaStore.buttons" 
             :key="button.id" 
-            :name="button.name" 
+            :name="language.t(button.name)" 
             :link="button.link"
             :logoURL="button.logoURL"
             :half="button.half"
@@ -14,7 +14,9 @@
 <script setup>
 import UIButtonLink from './UI/UIButtonLink.vue';
 import useSocialMediaStore from '../stores/SocialMediaStore';
+import useLanguageStore from '../stores/LanguageStore';
 const socialMediaStore = useSocialMediaStore()
+const language = useLanguageStore()
 
 </script>
 

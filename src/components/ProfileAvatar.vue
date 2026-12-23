@@ -1,20 +1,23 @@
 <template>
     <div class="profile__avatar">
         <UIAvatar/>
-        <div class="profile__nickname">Takayev Askhat</div>
-        <div class="profile__subtitle">React &amp; .NET developer</div>
+        <div class="profile__nickname">{{ language.t({en: 'Takayev Askhat', ja: 'タカエフ・アスハト'}) }}</div>
+        <div class="profile__subtitle">{{ language.t({en: 'React & .NET developer', ja: 'React・.NETエンジニア'}) }}</div>
     </div>
 </template>
 
 <script setup>
 import UIAvatar from './UI/UIAvatar.vue';
+import useLanguageStore from '../stores/LanguageStore';
+
+const language = useLanguageStore()
 
 </script>
 
 <style lang="scss" scoped>
 .profile {
     &__avatar {
-		font-family: 'Montserrat', sans-serif;
+		font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 		font-weight: 300;
 		letter-spacing: 0.2em;
 		display: flex;
@@ -26,9 +29,10 @@ import UIAvatar from './UI/UIAvatar.vue';
 		align-items: center;
 	}
 	&__nickname {
-		font-family: 'Montserrat', sans-serif;
+		font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 		font-weight: 700;
-		width: 225px;
+		min-width: 225px;
+		white-space: nowrap;
 		font-size: 20px;
 		margin: 1em 0 0.5em 0;
 		letter-spacing: 0.25em;
@@ -59,7 +63,7 @@ import UIAvatar from './UI/UIAvatar.vue';
 		}
 	}
 	&__subtitle {
-		font-family: 'Montserrat', sans-serif;
+		font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 		// color: rgba(0, 0, 0, 0.8)
 	}
 }

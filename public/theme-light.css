@@ -36,14 +36,14 @@
 .link a {
 		border: rgba(81, 81, 81, 0.721) 1px solid;
 		background-color: #fff;
-		filter: drop-shadow(.5em .5em .5em rgba(0, 0, 0, 0.33));
+		box-shadow: 0 .25em .9em rgba(0, 0, 0, .14);
 		color: #000;
 	}
 
 	.link a:hover {
 		background-color: #77777707;
-		border: rgba(81, 81, 81, 0.721) 1px solid;
-		filter: drop-shadow(0em 0em 0em rgba(0, 0, 0, 0));
+		border: #0b7f80 1px solid;
+		box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 	}
 	.link a:visited {
 		color: #000;
@@ -174,4 +174,16 @@
 	.theme:hover svg path {
 		fill: #fff;
 	}
+}
+
+.element__title {
+	color: #0b7f80;
+}
+
+.language {
+	color: #fff;
+}
+
+.language:hover {
+	color: #222222;
 }

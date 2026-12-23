@@ -4,6 +4,7 @@
         <Version/>
 		<div class="blocker" :class="{'active': isCardOpen}">
 			<ThemeButton class="theme"/>
+			<LanguageButton class="language-button"/>
 			<BookmarkButton v-if="!isMobile" @click="cardOpen" class="bookmark-button" :class="{'active': isCardOpen}"/>
 			<transition name="fade-profile">
 				<ProfileCard :is-mobile="isMobile" @clip="clip" class="profile-card" style="z-index: 3"  :class="{'active': isCardOpen}"/>
@@ -19,6 +20,7 @@
 <script setup>
 import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
+import LanguageButton from '../components/entities/LanguageButton.vue';
 import Version from '../components/entities/Version.vue';
 import { onUnmounted, ref } from 'vue';
 import ProfileCard from '../components/ProfileCard.vue';
@@ -87,6 +89,12 @@ const parallax = (e) => {
 	position: absolute;
 	top: -25px;
 	right: -25px;
+}
+
+.language-button {
+	position: absolute;
+	top: -25px;
+	left: -25px;
 }
 
 .container {

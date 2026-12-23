@@ -6,33 +6,47 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onUnmounted, ref } from 'vue';
+import config from '../../params';
 
-const activeTheme = localStorage.getItem('theme');
-const theme = ref(activeTheme ?? 'light')
+// Light during the day in Astana, dark at night. A click on the button wins until the tab is closed.
+const astanaTheme = () => {
+    const hour = (new Date().getUTCHours() + 5) % 24
+    return hour >= config.DAY.from && hour < config.DAY.to ? 'light' : 'dark'
+}
+
+const readChoice = () => {
+    try {
+        return sessionStorage.getItem('theme')
+    } catch {
+        return null
+    }
+}
+
+let choice = readChoice()
+const theme = ref(choice ?? astanaTheme())
 
 function changeTheme() {
-    theme.value = theme.value === 'light' ? 'dark' : 'light';
-    applyTheme(theme.value);
+    choice = theme.value === 'light' ? 'dark' : 'light'
+    applyTheme(choice)
+    try {
+        sessionStorage.setItem('theme', choice)
+    } catch { /* the choice just won't be remembered */ }
 }
 
 function applyTheme(themeName) {
+    theme.value = themeName
     document.querySelector('[title="theme"]').setAttribute('href', `/askatti-bugatti/theme-${themeName}.css`);
-    // document.querySelectorAll('.change__theme').forEach(button => {
-    //     button.style.display = 'block';
-    // });
-    // document.querySelector(`[data-theme="${themeName}"]`).style.display = 'none';
-    localStorage.setItem('theme', themeName);
 }
 
-onMounted(() => {
-    if(activeTheme === null || activeTheme === 'light') { 
-        applyTheme('light');
-    } else if (activeTheme === 'dark') { 
-        applyTheme('dark');
-    }
-})
+applyTheme(theme.value)
 
+const timer = setInterval(() => {
+    if (!choice && theme.value !== astanaTheme()) {
+        applyTheme(astanaTheme())
+    }
+}, 60000)
+onUnmounted(() => clearInterval(timer))
 
 </script>
 
