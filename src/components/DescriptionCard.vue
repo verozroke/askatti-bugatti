@@ -45,7 +45,7 @@ const props = defineProps({
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	min-height: 49em;
+	min-height: 52em;
 	&--mobile {
 		// Room for the round buttons in the corners
 		padding: 48px 26px 44px;

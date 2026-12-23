@@ -28,8 +28,9 @@ const language = useLanguageStore()
     flex-direction: column;
     justify-content: space-between;
     width: 100%;
-    min-height: 49em;
-    padding: 44px 26px 22px;
+    min-height: 52em;
+    gap: 16px;
+    padding: 40px 26px 18px;
 	align-items: center;
 	transition: .4s;
 }
