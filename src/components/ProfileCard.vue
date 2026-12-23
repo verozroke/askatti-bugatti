@@ -58,21 +58,24 @@ const isLinksVisible = ref(false)
 .profile {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 49em;
+    padding: 44px 26px 22px;
 	align-items: center;
 	transition: .4s;
 }
 
 .caption {
-	margin: 17px 0 0 0;
+	margin: 0;
 	display: flex;
 	justify-content: center;
-	padding: 0 0 10px 0;
 	align-items: center;
 	text-align: center;
 	height: 3.3em;
 	border-radius: 0;
     
-	min-width: 20em; 
+	min-width: min(20em, 100%); 
 	font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 	letter-spacing: .5em;
     &__title {
@@ -95,7 +98,7 @@ const isLinksVisible = ref(false)
 	-webkit-tap-highlight-color: transparent; 
 	text-align: center;
 	height: 3.3em;
-	min-width: 20em; 
+	min-width: min(20em, 100%); 
 	font-family: 'Montserrat', 'Zen Maru Gothic', sans-serif;
 	letter-spacing: .2em;
 	font-size: 12px;

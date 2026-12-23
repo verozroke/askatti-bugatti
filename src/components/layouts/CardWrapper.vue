@@ -19,5 +19,7 @@
     flex-direction: column;
 	align-items: center;
 	transition: .4s;
+	-webkit-backdrop-filter: blur(18px) saturate(1.3);
+	backdrop-filter: blur(18px) saturate(1.3);
 }
 </style>

@@ -9,9 +9,9 @@
 
 
 .card {
-    background-color: #fff;
-	transition: .4s;
-    filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
+    background-color: rgba(255, 255, 255, .8);
+    border: 1px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
 }
 
 .profile__subtitle {
@@ -23,7 +23,7 @@
 }
 
 .profile__nickname {
-	color: rgba(0, 0, 0, 0.5);
+	color: rgba(0, 0, 0, 0.75);
 }
 
 .profile__nickname:hover {
@@ -56,17 +56,6 @@
 }
 
 
-.btn-about {
-	background-color: rgb(255, 255, 255);
-	border-color: #000;
-}
-
-.block__about.active {
-	filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
-}
-.profile.active {
-	filter: drop-shadow(1em 0.5em 0.5em rgba(0, 0, 0, 0.33));
-}
 
 
 
@@ -146,18 +135,7 @@
 	background-color: #222222;
 	
 }
-.btn-switch {
-	background-color: #fff;
-}
-
-
 @media only screen and (max-width: 767px) {
-	.profile-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
-	.description-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
 	.blocker.active {
 		transform: none;
 		transition: .4s;
@@ -186,4 +164,22 @@
 
 .language:hover {
 	color: #222222;
+}
+
+.btn-about, .btn-switch {
+	background-color: #222222;
+	box-shadow: 0 0 20px rgba(0, 0, 0, .6);
+}
+
+.btn-about img, .btn-switch img {
+	filter: invert(1);
+}
+
+.social {
+	background-color: rgba(255, 255, 255, .85);
+	box-shadow: 0 .2em .8em rgba(0, 0, 0, .12);
+}
+
+.social:hover {
+	background-color: #fff;
 }

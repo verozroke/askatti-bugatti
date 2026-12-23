@@ -13,7 +13,7 @@
 			<transition :name=" isMobile ? 'fade-description' : 'description'">
 				<DescriptionCard :is-mobile="isMobile" v-if="isCardOpen" class="description-card"/>
 			</transition>
-			<BookmarkButton class="switch-button" v-if="isMobile" :is-mobile="isMobile" @click="cardOpen"/>
+			<BookmarkButton class="switch-button" :class="{'active': isCardOpen}" v-if="isMobile" :is-mobile="isMobile" @click="cardOpen"/>
 		</div>
     </div>
 </template>
@@ -125,22 +125,15 @@ const parallax = (e) => {
 .bookmark-button {
 	position: absolute;
 	top: 50%;
-	margin-top: -70px;
-	left: -35px;
-	&.active {
-		left: -50px;
-	}
+	margin-top: -25px;
+	left: -25px;
 }
 
 .switch-button {
 	position: absolute;
-	bottom: -50px;
-	-webkit-tap-highlight-color: transparent; 
-	margin-left: -70px;
+	bottom: -25px;
 	left: 50%;
-	&.active {
-		left: -50px;
-	}
+	margin-left: -25px;
 }
 
 .description-card {
@@ -153,7 +146,6 @@ const parallax = (e) => {
 	transition: .4s;
 	&.active {
 		transition: .4s;
-		filter: drop-shadow(.6em 0.4em 0.4em rgba(0, 0, 0, 0.33));
 	}
 }
 
@@ -164,21 +156,17 @@ const parallax = (e) => {
 .description {
 	&-enter-from {
 		left: 0;
-		filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0.33));
 	}
 	&-enter-to {
 		left: 85%;
-		filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
 	}
 	&-enter-active {
 		transition: .4s;
 	}
 	&-leave-from {
-		filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
 		left: 85%;
 	}
 	&-leave-to {
-		filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0.33));
 		left: 0;
 	}
 	&-leave-active {
@@ -231,14 +219,13 @@ const parallax = (e) => {
 
 @media only screen and (max-width: 767px) {
 	.container {
-		padding: 40px 0 80px;
+		padding: 40px 0 56px;
 	}
 	.blocker, .blocker.active {
 		transform: none;
 	}
 	// The card turns over
 	.profile-card, .description-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
 		-webkit-backface-visibility: hidden;
 		backface-visibility: hidden;
 		transform: perspective(1400px) rotateY(0deg);

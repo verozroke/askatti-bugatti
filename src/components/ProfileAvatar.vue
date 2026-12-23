@@ -23,8 +23,6 @@ const language = useLanguageStore()
 		display: flex;
 		flex-direction: column;
 		margin: 0 auto;
-		min-height: 250px;
-		padding: 2em 0 0 0;
 		text-align: center;
 		align-items: center;
 	}

@@ -9,8 +9,9 @@
 
 
 .card {
-    background-color: #222222;
-    filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
+    background-color: rgba(28, 28, 34, .78);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
 }
 
 .card__pic {
@@ -18,7 +19,7 @@
 }
 
 .profile__nickname {
-	color:rgb(169, 169, 169);
+	color: rgb(214, 214, 220);
 }
 .profile__nickname::after {
 	background-color: rgba(255, 255, 255, 1);
@@ -28,7 +29,7 @@
 }
 
 .profile__subtitle {
-	color:rgb(169, 169, 169);
+	color: rgb(214, 214, 220);
 }
 
 .link a {
@@ -55,25 +56,6 @@
 }
 
 
-.btn-about {
-	background-color: #222222;
-	border: rgba(81, 81, 81, 0.721) 2px solid;
-}
-
-.btn-about img {
-	filter: invert(50%);
-}
-
-.btn-about.active img {
-	filter: invert(50%);
-}
-
-.block__about.active {
-	filter: drop-shadow(5em 3em 3em rgba(0, 0, 0, 0.33));
-}
-.profile-card.active {
-	filter: drop-shadow(1em 0.5em 0.5em rgba(0, 0, 0, 0.33));
-}
 
 
 
@@ -176,21 +158,7 @@ askhat {
 .element__line {
 	background-color: #cdcdcd;
 }
-.btn-switch {
-	background-color: #222222;
-}
-
-.btn-switch img {
-	filter: invert(50%);
-}
-
 @media only screen and (max-width: 767px) {
-	.profile-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
-	.description-card {
-		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
-	}
 	.blocker.active {
 		transform: none;
 		transition: .4s;
@@ -220,4 +188,22 @@ askhat {
 
 .language:hover {
 	color: #fff;
+}
+
+.btn-about, .btn-switch {
+	background-color: #fff;
+	box-shadow: 0 0 20px rgba(0, 0, 0, .6);
+}
+
+.btn-about img, .btn-switch img {
+	filter: none;
+}
+
+.social {
+	background-color: rgba(255, 255, 255, .1);
+	box-shadow: 0 .2em .8em rgba(0, 0, 0, .3);
+}
+
+.social:hover {
+	background-color: rgba(255, 255, 255, .2);
 }

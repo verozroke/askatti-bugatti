@@ -1,15 +1,25 @@
 <template>
     <div class="nav">
         <UIButtonLink
-            v-for="(button, index) in socialMediaStore.buttons" 
-            :key="button.id" 
-            :name="language.t(button.name)" 
+            v-for="(button, index) in socialMediaStore.buttons"
+            :key="button.id"
+            :name="language.t(button.name)"
             :link="button.link"
             :logoURL="button.logoURL"
-            :half="button.half"
-            :logo-id="button.id"
             :style="{animationDelay: `${0.15 + index * 0.06}s`}"
-        />        
+        />
+        <div class="nav__icons">
+            <a
+                v-for="(icon, index) in socialMediaStore.icons"
+                :key="icon.id"
+                :href="icon.link"
+                :title="language.t(icon.name)"
+                :aria-label="language.t(icon.name)"
+                :style="{animationDelay: `${0.35 + index * 0.05}s`}"
+                class="social"
+                target="_blank"
+            ><img :src="icon.logoURL" alt=""></a>
+        </div>
     </div>
 </template>
 
@@ -24,13 +34,50 @@ const language = useLanguageStore()
 
 <style lang="scss" scoped>
 .nav {
-    margin: 0 0 0 0;
     display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-content: space-between;
-    width: 22em;
-    max-width: calc(100% - 2em);
-    height: 350px;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    &__icons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14px;
+    }
+}
+
+.social {
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    transition: .3s;
+    animation: pop .4s cubic-bezier(.2, .8, .3, 1.4) backwards;
+    & img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+    }
+    &:hover {
+        transform: translateY(-3px);
+    }
+    &:active {
+        transform: scale(.94);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social {
+        animation: none;
+    }
 }
 </style>

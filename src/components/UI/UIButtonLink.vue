@@ -1,6 +1,6 @@
 <template>
-    <div class="link" :class="{'half': half}">
-        <a :href="link" target="_blank"><img :src="logoURL" :id="logoId" alt="">{{ name }}</a>
+    <div class="link">
+        <a :href="link" target="_blank"><img :src="logoURL" alt="">{{ name }}</a>
     </div>
 </template>
 
@@ -10,8 +10,6 @@ const props = defineProps({
     link: String,
     logoURL: String,
     name: String,
-    half: Boolean,
-    logoId: String,
 })
 
 
@@ -24,13 +22,10 @@ const props = defineProps({
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: .5em;
+    border-radius: 14px;
     width: 100%;
-    height: 3em;
+    height: 48px;
     text-align: center;
-    &.half {
-        width: calc(50% - .35em);
-    }
     & a {
         position: relative;
         overflow: hidden;
@@ -54,10 +49,10 @@ const props = defineProps({
             transform: scale(.97);
         }
         width: 100%;
-        height: 3em;
+        height: 48px;
         // border: rgba(81, 81, 81, 0.721) 1px solid;
         // background-color: #fff;
-        border-radius: .5em;
+        border-radius: 14px;
         // filter: drop-shadow(.5em .5em .5em rgba(0, 0, 0, 0.33));
         font-size: 14px;
         font-weight: 400;
@@ -66,10 +61,10 @@ const props = defineProps({
             transform: translateY(-2px);
             // background-color: #77777707;
             width: 100%;
-            height: 3em;
+            height: 48px;
             // border: rgba(81, 81, 81, 0.721) 1px solid;
             // filter: drop-shadow(0em 0em 0em rgba(0, 0, 0, 0));
-            border-radius: .5em;
+            border-radius: 14px;
         }
         // color: #000;
         &:visited {
@@ -84,10 +79,6 @@ const props = defineProps({
         height: 16px;
         margin: 0 0.5em 0 0;
     }
-}
-
-#github {
-    margin: 0 .5em 3px 0;
 }
 
 @keyframes rise {

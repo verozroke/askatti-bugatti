@@ -1,5 +1,5 @@
 const config = {
-    VERSION: '4.0',
+    VERSION: '4.1',
     // Address of the new portfolio. While it is empty, the Portfolio button is hidden.
     PORTFOLIO_URL: 'https://askhat-takayev.vercel.app',
     SHIKIMORI_USER: 'verozroke',
