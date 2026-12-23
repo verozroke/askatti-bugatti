@@ -30,20 +30,7 @@
             Загрузить с телефона
             <input type="file" accept="image/*" multiple :disabled="busy" @change="upload">
         </label>
-        <button :disabled="busy" class="quiet" @click="openChannel()">Из моего канала</button>
         <p v-if="message" role="status">{{ message }}</p>
-        <template v-if="channel.length">
-            <h3>Канал: нажми «Добавить» под нужным</h3>
-            <div class="grid">
-                <figure v-for="photo in channel" :key="photo.src">
-                    <img :src="photo.src" alt="" loading="lazy" referrerpolicy="no-referrer">
-                    <div><button :disabled="busy || added.has(photo.src)" class="wide" @click="addPhoto(photo)">{{ added.has(photo.src) ? 'На сайте' : 'Добавить' }}</button></div>
-                </figure>
-            </div>
-            <button v-if="before" :disabled="busy" class="quiet" @click="openChannel(before)">Показать ещё</button>
-            <button class="quiet" @click="channel = []">Закрыть канал</button>
-            <h3>Сейчас на сайте</h3>
-        </template>
         <div class="grid">
             <figure v-for="(photo, index) in photos" :key="photo.id">
                 <img :src="image(photo.small)" alt="" loading="lazy">
@@ -68,9 +55,6 @@ const photos = ref([])
 const source = ref('anime')
 const query = ref('')
 const found = ref([])
-const channel = ref([])
-const before = ref(null)
-const added = ref(new Set())
 
 const show = (data, done) => {
     if (!data) return false
@@ -98,18 +82,6 @@ const addTitle = async ({source, id}) => {
         found.value = []
         query.value = ''
     }
-}
-
-const openChannel = async (from = '') => {
-    const data = await call(`/api/shelf?channel=${from}`)
-    if (!data) return
-    channel.value = from ? [...channel.value, ...data.photos] : data.photos
-    before.value = data.before
-    if (!channel.value.length) message.value = 'В последних постах канала фото нет.'
-}
-
-const addPhoto = async ({link, src}) => {
-    if (await act({action: 'add-from-channel', link, src}, 'Фото добавлено.')) added.value.add(src)
 }
 
 // Made smaller on the phone: quicker to send, and the location stays out

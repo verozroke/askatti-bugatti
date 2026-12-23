@@ -26,7 +26,7 @@
             <h3>{{ language.t({en: 'Snapshots', ja: '写真'}) }}</h3>
             <div class="photos">
                 <figure v-for="(photo, index) in photos" :key="photo.id">
-                    <a :href="photo.link ?? image(photo.full)" target="_blank" rel="noopener">
+                    <a :href="image(photo.full)" target="_blank" rel="noopener">
                         <img :src="image(photo.small)" :width="photo.width" :height="photo.height" :alt="`${language.t({en: 'Snapshot', ja: '写真'})} ${index + 1}`" loading="lazy" decoding="async">
                     </a>
                 </figure>

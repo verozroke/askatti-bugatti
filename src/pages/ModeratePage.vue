@@ -7,6 +7,7 @@
         <template v-if="state === 'ready' || state === 'saving'">
             <SongManager/>
             <ShelfManager/>
+            <FeedManager/>
             <h2>Гостевая книга, ждут решения: {{ pending.length }}</h2>
             <article v-for="entry in pending" :key="entry.id">
                 <b>{{ entry.name }}</b> <time>{{ entry.date }}</time>
@@ -26,6 +27,7 @@
 
 <script setup>
 import { ref } from 'vue';
+import FeedManager from '../components/FeedManager.vue';
 import ShelfManager from '../components/ShelfManager.vue';
 import SongManager from '../components/SongManager.vue';
 

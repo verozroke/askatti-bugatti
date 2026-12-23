@@ -38,18 +38,6 @@ const open = () => {
 </script>
 
 <style lang="scss" scoped>
-.more-button {
-	-webkit-tap-highlight-color: transparent;
-	padding: 10px 4px;
-	background: none;
-	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
-	font-size: 14px;
-	text-decoration: underline;
-	text-decoration-color: currentColor;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 5px;
-}
-
 .sheet {
 	width: min(440px, 100%);
 	max-width: none;

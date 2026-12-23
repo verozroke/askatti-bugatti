@@ -1,5 +1,5 @@
 const config = {
-    VERSION: '5.3',
+    VERSION: '5.4',
     // Address of the new portfolio. While it is empty, the Portfolio button is hidden.
     PORTFOLIO_URL: 'https://askhat-takayev.vercel.app',
     // Behind the QR code in src/helpers/qr.js: change both together
@@ -11,6 +11,8 @@ const config = {
         listening: '',
         learning: {en: 'Machine learning & .NET', ja: '機械学習 & .NET'},
     },
+    // The feed at #/channel. Its photos come from the channel's public page: api/_lib/channel.js
+    CHANNEL: {name: 'красиво', handle: '@ver0zr0ke', link: 'https://t.me/ver0zr0ke'},
     // Shown until the first song is picked on the owner's page (#/moderate). Set to null to hide it.
     SONG: {
         name: 'Хочешь?',

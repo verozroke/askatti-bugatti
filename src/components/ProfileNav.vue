@@ -22,6 +22,7 @@
         </div>
         <div class="nav__more">
             <ShelfSheet/>
+            <RouterLink to="/channel" class="more-button">{{ language.t({en: 'My channel', ja: 'チャンネル'}) }}</RouterLink>
             <GuestbookSheet/>
         </div>
     </div>
@@ -59,8 +60,20 @@ loadShelf()
 .nav__more {
     display: flex;
     justify-content: center;
-    gap: 26px;
+    gap: 22px;
     margin-top: 12px;
+}
+
+.nav__more :deep(.more-button) {
+	-webkit-tap-highlight-color: transparent;
+	padding: 10px 4px;
+	background: none;
+	font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
+	font-size: 14px;
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 5px;
 }
 
 .social {

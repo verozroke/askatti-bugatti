@@ -23,6 +23,9 @@ export const savePhoto = async (data) => {
     return photo
 }
 
+// For the channel's feed: nothing is saved
+export const shrink = (data) => open(data).resize({ width: 800, withoutEnlargement: true }).webp({ quality: 75 }).toBuffer()
+
 export const removeImages = (paths) => del(paths.filter(Boolean))
 
 export const download = async (url) => {

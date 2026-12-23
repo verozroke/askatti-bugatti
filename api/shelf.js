@@ -2,7 +2,6 @@ import { json, read, sameOrigin, update } from './_lib/store.js'
 import { locked } from './_lib/locked.js'
 import { removeImages, saveCover, savePhoto } from './_lib/image.js'
 import { sources } from './_lib/titles.js'
-import { fromChannel, readChannel } from './_lib/channel.js'
 
 const FILES = { shelf: 'shelf.json', photos: 'photos.json' }
 const LIMIT = 60
@@ -12,14 +11,13 @@ const load = async (fresh) => {
     return { shelf: shelf.data, photos: photos.data }
 }
 
-// Everyone gets the shelf. Searching and the channel's list work on the owner's address only.
+// Everyone gets the shelf. Searching works on the owner's address only.
 export async function GET(request) {
     const query = new URL(request.url).searchParams
     const owner = locked(request)
     try {
-        if (query.has('q') || query.has('channel')) {
+        if (query.has('q')) {
             if (!owner) return json({ error: 'not found' }, 404)
-            if (query.has('channel')) return json(await readChannel(Number(query.get('channel')) || undefined))
             const source = Object.hasOwn(sources, query.get('source')) ? sources[query.get('source')] : null
             const text = query.get('q').trim().slice(0, 100)
             if (!source || !text) return json({ error: 'bad search' }, 400)
@@ -44,11 +42,6 @@ const actions = {
         const { image, ...title } = await sources[source].take(id)
         const cover = await saveCover(image)
         await add('shelf', { id: key, ...title, note: '', cover })
-    },
-    async 'add-from-channel'({ link, src }) {
-        const image = await fromChannel(String(link), String(src))
-        if (!image) return 'bad photo'
-        await add('photos', { ...await savePhoto(image), link })
     },
     async note({ id, note }) {
         await update(FILES.shelf, [], items => items.map(item => (item.id === id ? { ...item, note: String(note ?? '').trim().slice(0, 200) } : item)))
@@ -82,7 +75,7 @@ export async function POST(request) {
         const { shelf, photos } = await load(true)
         const isPicture = request.headers.get('content-type')?.startsWith('image/')
         const body = isPicture ? { action: 'upload' } : await request.json().catch(() => ({}))
-        const target = { 'add-title': shelf, 'add-from-channel': photos, upload: photos }[body.action]
+        const target = { 'add-title': shelf, upload: photos }[body.action]
         if (target?.length >= LIMIT) return json({ error: 'full' }, 409)
         if (isPicture) {
             await add('photos', await savePhoto(Buffer.from(await request.arrayBuffer())))

@@ -2,7 +2,10 @@
     <div @mousemove="parallax($event)" ref="container" class="container" :style="background && {backgroundImage: `url(${base}img/bg/${background}.webp)`}">
         <Version/>
 		<BackgroundPicker/>
-		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
+		<transition name="feed">
+			<ChannelFeed v-if="isFeedOpen" @close="closeFeed"/>
+		</transition>
+		<div v-show="!isFeedOpen" ref="blocker" class="blocker" :class="{'active': isCardOpen}">
 			<ThemeButton class="theme"/>
 			<LanguageButton class="language-button"/>
 			<ShareButton class="share-button"/>
@@ -23,7 +26,8 @@ import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
 import ShareButton from '../components/entities/ShareButton.vue';
 import Version from '../components/entities/Version.vue';
-import { nextTick, onUnmounted, ref } from 'vue';
+import { computed, defineAsyncComponent, nextTick, onUnmounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import BackgroundPicker from '../components/entities/BackgroundPicker.vue';
 import { background, reducedMotion } from '../helpers/theme';
 import ProfileCard from '../components/ProfileCard.vue';
@@ -41,6 +45,13 @@ mobileQuery.addEventListener('change', updateIsMobile)
 onUnmounted(() => mobileQuery.removeEventListener('change', updateIsMobile))
 
 
+
+// The channel's feed takes the place of the card and has an address of its own, so the phone's Back works too
+const ChannelFeed = defineAsyncComponent(() => import('../components/ChannelFeed.vue'))
+const route = useRoute()
+const router = useRouter()
+const isFeedOpen = computed(() => route.params.view === 'channel')
+const closeFeed = () => (window.history.state?.back ? router.back() : router.replace('/'))
 
 const isCardOpen = ref(false)
 const blocker = ref(null)
@@ -218,6 +229,20 @@ const parallax = (e) => {
 }
 
 
+// Only on the way in: on the way out the card is back at once
+.feed-enter-active {
+	transition: opacity .3s, transform .3s ease-out;
+}
+
+.feed-enter-from {
+	opacity: 0;
+	transform: translateY(24px);
+}
+
+.feed-leave-active {
+	display: none;
+}
+
 @media only screen and (max-width: 767px) {
 	.container {
 		padding: 40px 0 56px;
@@ -240,7 +265,7 @@ const parallax = (e) => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.profile-card, .profile-card.active, .description-card {
+	.profile-card, .profile-card.active, .description-card, .feed-enter-active {
 		transition: none;
 	}
 }
