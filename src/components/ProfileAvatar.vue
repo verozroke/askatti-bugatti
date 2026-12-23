@@ -2,7 +2,7 @@
     <div class="profile__avatar">
         <UIAvatar/>
         <div class="profile__nickname">{{ language.t({en: 'Takayev Askhat', ja: 'タカエフ・アスハト'}) }}</div>
-        <div class="profile__subtitle"><Typewriter :words="language.lang === 'ja' ? WORDS.ja : WORDS.en"/></div>
+        <div class="profile__subtitle">{{ language.t({en: 'React & .NET developer', ja: 'React・.NETエンジニア'}) }}</div>
         <AstanaClock class="profile__clock"/>
     </div>
 </template>
@@ -11,13 +11,8 @@
 import UIAvatar from './UI/UIAvatar.vue';
 import useLanguageStore from '../stores/LanguageStore';
 
-import Typewriter from './entities/Typewriter.vue';
 import AstanaClock from './entities/AstanaClock.vue';
 
-const WORDS = {
-    en: ['React developer', '.NET developer', 'anime enjoyer'],
-    ja: ['Reactエンジニア', '.NETエンジニア', 'アニメ好き'],
-}
 const language = useLanguageStore()
 
 </script>

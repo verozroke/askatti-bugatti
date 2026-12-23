@@ -1,6 +1,5 @@
 <template>
     <div @mousemove="parallax($event)" ref="container" class="container">
-		<Particles/>
 		<ClipboardWindow :is-active="isClipActive"/>
         <Version/>
 		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
@@ -24,7 +23,6 @@ import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
 import ShareButton from '../components/entities/ShareButton.vue';
-import Particles from '../components/entities/Particles.vue';
 import Version from '../components/entities/Version.vue';
 import { nextTick, onUnmounted, ref } from 'vue';
 import { reducedMotion } from '../helpers/theme';
