@@ -186,8 +186,10 @@ askhat {
 	color: #222222;
 }
 
-.language:hover {
-	color: #fff;
+@media only screen and (min-width: 768px) {
+	.language:hover {
+		color: #fff;
+	}
 }
 
 .btn-about, .btn-switch {
@@ -206,4 +208,8 @@ askhat {
 
 .social:hover {
 	background-color: rgba(255, 255, 255, .2);
+}
+
+.profile__clock {
+	color: rgb(190, 190, 198);
 }

@@ -6,6 +6,7 @@
 		<div ref="blocker" class="blocker" :class="{'active': isCardOpen}">
 			<ThemeButton class="theme"/>
 			<LanguageButton class="language-button"/>
+			<ShareButton class="share-button"/>
 			<BookmarkButton v-if="!isMobile" @click="cardOpen" class="bookmark-button" :class="{'active': isCardOpen}"/>
 			<transition name="fade-profile">
 				<ProfileCard :is-mobile="isMobile" @clip="clip" class="profile-card" style="z-index: 3"  :class="{'active': isCardOpen}"/>
@@ -22,6 +23,7 @@
 import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
 import LanguageButton from '../components/entities/LanguageButton.vue';
+import ShareButton from '../components/entities/ShareButton.vue';
 import Particles from '../components/entities/Particles.vue';
 import Version from '../components/entities/Version.vue';
 import { nextTick, onUnmounted, ref } from 'vue';
@@ -128,6 +130,13 @@ const parallax = (e) => {
 	position: absolute;
 	top: -25px;
 	left: -25px;
+}
+
+.share-button {
+	position: absolute;
+	top: auto;
+	bottom: -25px;
+	right: -25px;
 }
 
 .container {

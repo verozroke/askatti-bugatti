@@ -162,8 +162,10 @@
 	color: #fff;
 }
 
-.language:hover {
-	color: #222222;
+@media only screen and (min-width: 768px) {
+	.language:hover {
+		color: #222222;
+	}
 }
 
 .btn-about, .btn-switch {
@@ -182,4 +184,8 @@
 
 .social:hover {
 	background-color: #fff;
+}
+
+.profile__clock {
+	color: rgba(0, 0, 0, .65);
 }
