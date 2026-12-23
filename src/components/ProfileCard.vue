@@ -14,19 +14,11 @@
                                 <img :src="socialMediaStore.clippies[0].logoURL" alt="" id="discord">
                                 {{ socialMediaStore.clippies[0].name }}
                             </a>
-                            <a :href="socialMediaStore.clippies[1].link" class="clipboard-icons__telegram">
-                                <img :src="socialMediaStore.clippies[1].logoURL" alt="" id="telegram">
-                                {{ socialMediaStore.clippies[1].name }}
-                            </a>                    
                         </div>
                         <div v-else class="clipboard-icons__row">
                             <div @click="$emit('clip', socialMediaStore.clippies[0].link)" class="clipboard-icons__discord">
                                 <img :src="socialMediaStore.clippies[0].logoURL" alt="" id="discord">
                                 {{ socialMediaStore.clippies[0].name }}
-                            </div>
-                            <div @click="$emit('clip', socialMediaStore.clippies[1].link)" class="clipboard-icons__telegram">
-                                <img :src="socialMediaStore.clippies[1].logoURL" alt="" id="telegram">
-                                {{ socialMediaStore.clippies[1].name }}
                             </div>
                         </div>
                     </div>
@@ -107,23 +99,9 @@ const isLinksVisible = ref(false)
 	font-size: 12px;
 	&__row {
 		display: flex;
-		width: 60px;
-		justify-content: space-between;
+		justify-content: center;
 	}
 	&__discord {
-		cursor: pointer;
-
-		display: flex;
-		align-items: center;
-		margin: 0 50px 0 0;
-		& img {
-			margin: 0 5px 0 0;
-		}
-		&:hover {
-			transition: .3s;
-		}
-	}
-	&__telegram {
 		cursor: pointer;
 
 		display: flex;
@@ -138,7 +116,7 @@ const isLinksVisible = ref(false)
 }
 
 
-#telegram, #discord {
+#discord {
 	width: 20px;
 	height: 20px;
 }

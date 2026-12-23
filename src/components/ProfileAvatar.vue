@@ -2,7 +2,7 @@
     <div class="profile__avatar">
         <UIAvatar/>
         <div class="profile__nickname">Takayev Askhat</div>
-        <div class="profile__subtitle">Full-stack dev | React &amp; .NET</div>
+        <div class="profile__subtitle">React &amp; .NET developer</div>
     </div>
 </template>
 
