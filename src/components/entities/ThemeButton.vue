@@ -9,7 +9,7 @@
 import { onMounted, ref } from 'vue';
 
 const activeTheme = localStorage.getItem('theme');
-const theme = ref(localStorage.getItem('theme'))
+const theme = ref(activeTheme ?? 'light')
 
 function changeTheme() {
     theme.value = theme.value === 'light' ? 'dark' : 'light';
