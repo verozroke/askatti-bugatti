@@ -20,17 +20,20 @@
 import ClipboardWindow from '../components/entities/ClipboardWindow.vue';
 import ThemeButton from '../components/entities/ThemeButton.vue';
 import Version from '../components/entities/Version.vue';
-import { ref } from 'vue';
+import { onUnmounted, ref } from 'vue';
 import ProfileCard from '../components/ProfileCard.vue';
 import DescriptionCard from '../components/DescriptionCard.vue';
 import BookmarkButton from '../components/entities/BookmarkButton.vue';
 
 
-const isMobile = ref(false)
-
-if(window.screen.width < 450) {
-	isMobile.value = true
+// The two cards side by side need about 750px
+const mobileQuery = window.matchMedia('(max-width: 767px)')
+const isMobile = ref(mobileQuery.matches)
+const updateIsMobile = (e) => {
+	isMobile.value = e.matches
 }
+mobileQuery.addEventListener('change', updateIsMobile)
+onUnmounted(() => mobileQuery.removeEventListener('change', updateIsMobile))
 
 
 
@@ -87,12 +90,12 @@ const parallax = (e) => {
 }
 
 .container {
-	width: 100vw;
-	height: 100vh;
+	width: 100%;
+	padding: 40px 0;
 	font-family: 'Nunito', sans-serif;
     overflow: hidden;
     min-width: 100%;
-	min-height: 100%;
+	min-height: 100vh;
     background-attachment: fixed;
     background-position: 50% 50%;
 	background-repeat: no-repeat;
@@ -212,7 +215,10 @@ const parallax = (e) => {
 }
 
 
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width: 767px) {
+	.container {
+		padding: 40px 0 80px;
+	}
 	.profile-card {
 		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
 	}

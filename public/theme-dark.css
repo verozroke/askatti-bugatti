@@ -1,5 +1,5 @@
 .container {
-    background-image: url("/askatti-bugatti/img/bg/dark.png");
+    background-image: url("/askatti-bugatti/img/bg/dark.webp");
     background-attachment: fixed;
     background-position: center;
 	transition: .4s;
@@ -188,7 +188,7 @@ askhat {
 	filter: invert(50%);
 }
 
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width: 767px) {
 	.profile-card {
 		filter: drop-shadow(.6em 0em .4em rgba(0, 0, 0, 0.33));
 	}

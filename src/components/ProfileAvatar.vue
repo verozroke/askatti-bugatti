@@ -2,7 +2,7 @@
     <div class="profile__avatar">
         <UIAvatar/>
         <div class="profile__nickname">Takayev Askhat</div>
-        <div class="profile__subtitle">AITU student | CS-2209</div>
+        <div class="profile__subtitle">Full-stack dev | React &amp; .NET</div>
     </div>
 </template>
 

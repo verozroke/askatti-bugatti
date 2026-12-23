@@ -1,5 +1,5 @@
 <template>
-    <div class="link">
+    <div class="link" :class="{'half': half}">
         <a :href="link" target="_blank"><img :src="logoURL" :id="name" alt="">{{ name }}</a>
     </div>
 </template>
@@ -10,6 +10,7 @@ const props = defineProps({
     link: String,
     logoURL: String,
     name: String,
+    half: Boolean,
 })
 
 
@@ -22,11 +23,14 @@ const props = defineProps({
     justify-content: center;
     align-items: center;
     border-radius: .5em;
-    width: 22em;
+    width: 100%;
     height: 3em;
     text-align: center;
+    &.half {
+        width: calc(50% - .35em);
+    }
     & a {
-        width: 22em;
+        width: 100%;
         height: 3em;
         // border: rgba(81, 81, 81, 0.721) 1px solid;
         // background-color: #fff;
@@ -37,7 +41,7 @@ const props = defineProps({
         letter-spacing: .2em;
         &:hover {
             // background-color: #77777707;
-            width: 22em;
+            width: 100%;
             height: 3em;
             // border: rgba(81, 81, 81, 0.721) 1px solid;
             // filter: drop-shadow(0em 0em 0em rgba(0, 0, 0, 0));

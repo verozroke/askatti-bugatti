@@ -69,7 +69,7 @@ onMounted(() => {
 }
 
 
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width: 767px) {
 	.theme:hover {
 	// background-color: #fff;
 		box-shadow: 0 0 15px rgba(0, 0, 0, 1);

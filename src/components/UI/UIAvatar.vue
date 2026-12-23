@@ -12,7 +12,9 @@ const JSONData = `{"head":{"data":"./img/pfps/1.png","next":{"data":"./img/pfps/
 const linkedList = JSON.parse(JSONData)
 const currentPicURL = ref(linkedList.head)
 const pic = ref(null)
-const hentaiMusic = new Audio('/askatti-bugatti/audio/hentai.mp3')
+const freestyleMusic = new Audio()
+freestyleMusic.preload = 'none'
+freestyleMusic.src = '/askatti-bugatti/audio/freestyle.mp3'
 
 
 let clicksToAva = 0
@@ -21,7 +23,7 @@ const easterEgg = () => {
     console.log('Пасхалочка через: ' + (100-clicksToAva))
     if (clicksToAva === 100) {
         alert('Freestylooooo Time!~~~')
-        hentaiMusic.play()
+        freestyleMusic.play()
         clicksToAva = 0
     }
 }

@@ -1,11 +1,12 @@
 <template>
     <div class="nav">
-        <UIButtonLink style="margin-bottom: 1em;"
+        <UIButtonLink
             v-for="button in socialMediaStore.buttons" 
             :key="button.id" 
             :name="button.name" 
             :link="button.link"
             :logoURL="button.logoURL"
+            :half="button.half"
         />        
     </div>
 </template>
@@ -21,8 +22,11 @@ const socialMediaStore = useSocialMediaStore()
 .nav {
     margin: 0 0 0 0;
     display: flex;
-    flex-direction: column;
+    flex-flow: row wrap;
     justify-content: space-between;
+    align-content: space-between;
+    width: 22em;
+    max-width: calc(100% - 2em);
     height: 350px;
 }
 </style>

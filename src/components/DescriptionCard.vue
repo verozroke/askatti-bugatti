@@ -37,7 +37,8 @@ const props = defineProps({
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	height: 49em;
+	min-height: 49em;
+	padding-bottom: 20px !important;
 }
 
 
@@ -50,7 +51,7 @@ const props = defineProps({
 		letter-spacing: 0.25em;
 		margin: 0 0 0.5em 0;
 		&:first-child {
-			margin-top: 25px;
+			margin-top: 20px;
 		}
 	}
 	&__line {
@@ -67,6 +68,15 @@ const props = defineProps({
 
 .element__text > span {
 	line-height: 1.6em;
+}
+
+@media only screen and (max-width: 767px) {
+	.element__title:first-child {
+		margin-top: 14px;
+	}
+	.element__line {
+		margin-top: 1.1em;
+	}
 }
 
 #line-Language-Knowing {

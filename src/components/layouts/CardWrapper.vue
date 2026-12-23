@@ -12,7 +12,8 @@
 .card {
     z-index: 2;
     width: 25em;
-    height: 49em;
+    max-width: calc(100vw - 32px);
+    min-height: 49em;
     border-radius: 2.3em;
     display: flex;
     flex-direction: column;
